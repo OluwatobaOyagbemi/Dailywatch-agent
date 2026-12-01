@@ -54,6 +54,12 @@ Anyone can open the live page, plan their week and start using it straight away:
 
 The plan is saved only in that browser. There's no account and no sign-up. To find videos, the page sends only that day's theme and creators to the Daily Watch helper service. Browser users don't get Telegram or email messages. For those, set up your own copy below.
 
+### Share your plan
+
+Tap **Share plan** on the "Your week" card, optionally give the plan a name and a "from" line, then copy the link or send it on WhatsApp. Whoever opens it sees the week (themes, creators, tasks) and can **Use this plan** in one tap, or **Customise first**. If they already have a plan, they're asked before it's replaced.
+
+The plan travels inside the link, after the `#`, which browsers never send to a server. It's compressed and holds only the plan, never progress or watch history. Opened links are checked with the same rules as the planner, and broken or tampered links are refused.
+
 ### The helper service (for whoever hosts the site)
 
 The browser planner needs the small helper in [`worker/`](worker/), a free Cloudflare Worker. It reads each creator's public YouTube feed, which uses no API allowance. It uses the YouTube API only for cheap lookups (finding a channel, getting video lengths) and for an occasional theme search, and caches results so repeat visits cost nothing. The YouTube key is stored as a Worker secret and never reaches the browser.
