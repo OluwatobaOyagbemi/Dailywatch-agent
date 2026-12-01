@@ -189,7 +189,7 @@
 
     var intro = h("section", { class: "planner__intro" },
       h("p", { class: "planner__eyebrow", text: "Daily Watch" }),
-      h("h1", { class: "planner__title", text: hasSaved ? "Edit your weekly plan" : "Plan your week of learning" }),
+      h("h1", { class: "planner__title", text: opts.title || (hasSaved ? "Edit your weekly plan" : "Plan your week of learning") }),
       h("p", { class: "planner__lead", text: "Pick a theme for each day and the YouTube creators you trust. Each day, open this page to get a short list of videos on that theme from those creators, watch them, and you're done. No feed, no autoplay." }),
       h("p", { class: "planner__privacy", text: "No account needed. Your plan is saved only in this browser. To find videos, only that day's theme and creators are sent to the Daily Watch video service." }));
 

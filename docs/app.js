@@ -241,6 +241,7 @@
       els.editPlan.href = session.editHref;
       els.editPlan.removeAttribute("target");
       els.editPlan.hidden = false;
+      $("share-plan").hidden = !window.DWShare;
     } else if (m && repo && /^[A-Za-z0-9._-]+$/.test(repo)) {
       els.editPlan.href = "https://github.com/" + m[1] + "/" + repo + "/blob/main/config.yaml";
       els.editPlan.hidden = false;
@@ -618,6 +619,43 @@
     window.scrollTo(0, 0);
   }
 
+  function hidePage() {
+    document.querySelector(".pagehead").hidden = true;
+    document.querySelector(".notice-wrap").hidden = true;
+    els.main.hidden = true;
+  }
+
+  /** Someone opened a shared plan link: preview it, then use it, customise it, or keep their own. */
+  function showShared() {
+    hidePage();
+    var root = $("planner");
+    root.hidden = false;
+    els.crumbDay.textContent = "Shared plan";
+    window.DWShare.read(location.hash).then(function (shared) {
+      if (!shared) {
+        root.textContent = "";
+        var again = h("a", { class: "btn btn--primary", href: "#plan", text: "Plan your own week" });
+        root.appendChild(h("section", { class: "planner__intro" },
+          h("p", { class: "planner__eyebrow", text: "Shared plan" }),
+          h("h1", { class: "planner__title", text: "This link doesn't work" }),
+          h("p", { class: "planner__lead", text: "It may have been cut off when it was copied. Ask for the link again, or plan your own week." }),
+          h("div", { class: "planner__actions" }, again)));
+        return;
+      }
+      document.title = (shared.name || "Shared plan") + " · Daily Watch";
+      window.DWShare.renderPreview(root, shared, {
+        onUse: function (plan) { P.save(plan); resetHashAndReload(); },
+        onCustomize: function (plan) {
+          history.replaceState(null, "", location.pathname + "#plan");
+          P.render(root, { plan: plan, title: "Customise this plan, then save", onSave: resetHashAndReload, onCancel: resetHashAndReload });
+          window.scrollTo(0, 0);
+        },
+        onCancel: resetHashAndReload
+      });
+      window.scrollTo(0, 0);
+    });
+  }
+
   function startVisitor() {
     var today = localToday();
     els.crumbDay.textContent = titleCase(weekdayOf(today));
@@ -629,7 +667,7 @@
         return;
       }
       if (!s.videos.length) {
-        emptyState(s, "Nothing to watch today", "Nothing from your creators fits this theme and your daily time limit. Try adding a creator, or raise the limit in Edit your plan.");
+        emptyState(s, "Nothing to watch today", "Nothing from your creators fits this theme and your daily time limit. Try adding a creator, or raise the limit in Edit plan.");
         return;
       }
       start(s);
@@ -647,13 +685,19 @@
   if (HELPER && P) {
     $("footer-plan").hidden = false;
     window.addEventListener("hashchange", function () {
-      if (location.hash === "#plan" || (location.hash === "" && !$("planner").hidden)) location.reload();
+      if (location.hash === "#plan" || location.hash.indexOf("#share=") === 0 ||
+          (location.hash === "" && !$("planner").hidden)) location.reload();
+    });
+    $("share-plan").addEventListener("click", function () {
+      var plan = P.load();
+      if (plan && window.DWShare) window.DWShare.openDialog(plan);
     });
   }
 
   var ownerLink = fromUrl();
   if (!ownerLink && HELPER && P) {
-    if (location.hash === "#plan" || !P.load()) showPlanner(); else startVisitor();
+    if (window.DWShare && location.hash.indexOf("#share=") === 0) showShared();
+    else if (location.hash === "#plan" || !P.load()) showPlanner(); else startVisitor();
   } else fetchToday().then(function (data) {
     var url = ownerLink;
     if (url && (!data || data.date !== url.date)) {
