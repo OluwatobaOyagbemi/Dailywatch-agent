@@ -648,3 +648,9 @@ kbd {
   width: auto; height: 28px; padding: 0 4px; border: 0; border-radius: 0; box-shadow: none; background: transparent;
 }
 .picker__tag--missing { background: color-mix(in srgb, #cf222e 12%, var(--surface)); }
+
+.state__reasons { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; color: var(--text-2); text-align: left; }
+.state__reasons li { padding: 6px 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border-muted); }
+.state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.is-empty .player__frame, .player__frame.is-empty { aspect-ratio: auto; min-height: 360px; }
+.player__frame.is-empty .overlay--state { position: relative; padding: 40px 20px; }
