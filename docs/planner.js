@@ -191,20 +191,28 @@
       h("p", { class: "planner__eyebrow", text: "Daily Watch" }),
       h("h1", { class: "planner__title", text: opts.title || (hasSaved ? "Edit your weekly plan" : "Plan your week of learning") }),
       h("p", { class: "planner__lead", text: "Pick a theme for each day and the YouTube creators you trust. Each day, open this page to get a short list of videos on that theme from those creators, watch them, and you're done. No feed, no autoplay." }),
-      h("p", { class: "planner__privacy", text: "No account needed. Your plan is saved only in this browser. To find videos, only that day's theme and creators are sent to the Daily Watch video service." }));
+      h("p", { class: "planner__privacy", text: "No account needed. Your plan is saved only in this browser. To find videos, only that day's theme and creators are sent to the Daily Watch video service." }),
+      window.DWCatalog ? h("p", { class: "planner__switch" },
+        document.createTextNode("Prefer a ready-made week? "), h("a", { href: "#start", text: "See starter plans" })) : null);
 
     var form = h("form", { class: "planner__form", novalidate: "novalidate" });
     var grid = h("div", { class: "planner__days" });
 
+    var pickers = {};
     DAYS.forEach(function (d) {
       var x = plan && plan.days[d];
       var id = function (f) { return "p-" + d + "-" + f; };
+      var picker = window.DWPicker
+        ? window.DWPicker.create({ id: id("creators"), initial: x ? x.creators : [], helperUrl: opts.helperUrl || "" })
+        : null;
+      pickers[d] = picker;
       var rest = h("input", { type: "checkbox", id: id("rest"), checked: !x && !!plan });
       var body = h("div", { class: "pday__body" },
         field(id("theme"), "Theme", h("input", { type: "text", id: id("theme"), maxlength: "100", placeholder: "e.g. Public speaking", value: x ? x.theme : "" })),
-        field(id("creators"), "Creators", h("input", { type: "text", id: id("creators"), maxlength: "600", autocapitalize: "off", autocorrect: "off", spellcheck: "false",
+        field(id("creators"), "Creators", picker ? picker.el : h("input", { type: "text", id: id("creators"), maxlength: "600", autocapitalize: "off", autocorrect: "off", spellcheck: "false",
           placeholder: "e.g. TED, @marktilbury", value: x ? x.creators.join(", ") : "" }),
-          "YouTube handles (the part after @ in youtube.com/@name), separated by commas. Up to 10."),
+          picker ? "Type a name and pick from the list, or paste a YouTube channel link. Up to 10."
+                 : "YouTube handles (the part after @ in youtube.com/@name), separated by commas. Up to 10."),
         (function () {
           var more = h("details", { class: "pday__more" },
             h("summary", { text: "More options" }),
@@ -265,14 +273,17 @@
         var g = function (f) { return document.getElementById("p-" + d + "-" + f); };
         ["theme", "creators", "keywords", "task"].forEach(function (f) { setError("p-" + d + "-" + f, ""); });
         if (g("rest").checked) return;
-        var theme = g("theme").value.trim(), creatorsRaw = g("creators").value.trim();
-        if (!theme && !creatorsRaw && !g("task").value.trim()) return;   // left blank = rest day
-        var parts = creatorsRaw.split(/[,\s]+/).filter(Boolean);
-        var bad = parts.filter(function (p) { return !parseHandle(p); });
+        var picker = pickers[d];
+        var theme = g("theme").value.trim();
+        var parts = picker ? picker.handles() : g("creators").value.trim().split(/[,\s]+/).filter(Boolean);
+        var typedText = g("creators").value.trim();
+        if (!theme && !parts.length && !typedText && !g("task").value.trim()) return;   // left blank = rest day
+        var problem = picker ? picker.problems() : (parts.filter(function (p) { return !parseHandle(p); })[0]
+          ? "\"" + cap(parts.filter(function (p) { return !parseHandle(p); })[0], 40) + "\" isn't a YouTube handle. Use the part after @, like TED." : "");
         var ok = true;
         if (!theme) { setError("p-" + d + "-theme", "Add a theme, or tick Rest day."); ok = false; }
-        if (!parts.length) { setError("p-" + d + "-creators", "Add at least one creator."); ok = false; }
-        else if (bad.length) { setError("p-" + d + "-creators", "\"" + cap(bad[0], 40) + "\" isn't a YouTube handle. Use the part after @, like TED."); ok = false; }
+        if (problem) { setError("p-" + d + "-creators", problem); ok = false; }
+        else if (!parts.length) { setError("p-" + d + "-creators", "Add at least one creator."); ok = false; }
         else if (parts.length > MAX_CREATORS) { setError("p-" + d + "-creators", "Up to " + MAX_CREATORS + " creators a day."); ok = false; }
         if (!ok) { firstBad = firstBad || g("theme"); return; }
         any = true;
@@ -293,14 +304,14 @@
       opts.onSave(p);
     });
     document.getElementById("p-example").addEventListener("click", function () {
-      render(root, { plan: EXAMPLE, onSave: opts.onSave, onCancel: opts.onCancel, isExample: true });
+      render(root, { plan: EXAMPLE, onSave: opts.onSave, onCancel: opts.onCancel, isExample: true, helperUrl: opts.helperUrl });
       root.querySelector(".planner__title").textContent = "Here's an example. Change anything, then save";
     });
     var cancel = document.getElementById("p-cancel");
     if (cancel && opts.onCancel) cancel.addEventListener("click", opts.onCancel);
     var del = document.getElementById("p-clear");
     if (del) del.addEventListener("click", function () {
-      if (window.confirm("Delete your plan from this browser?")) { clear(); render(root, { plan: null, onSave: opts.onSave, onCancel: null }); }
+      if (window.confirm("Delete your plan from this browser?")) { clear(); render(root, { plan: null, onSave: opts.onSave, onCancel: null, helperUrl: opts.helperUrl }); }
     });
   }
 
@@ -554,9 +565,54 @@
     root.hidden = false;
   }
 
+  // ── starter plans (first screen for new visitors) ─────────────────────────
+
+  var SHORT = { monday: "Mon", tuesday: "Tue", wednesday: "Wed", thursday: "Thu", friday: "Fri", saturday: "Sat", sunday: "Sun" };
+
+  /** opts: { onPick(starter), onBuild() } */
+  function renderStart(root, opts) {
+    var C = window.DWCatalog;
+    root.textContent = "";
+    root.appendChild(h("section", { class: "planner__intro" },
+      h("p", { class: "planner__eyebrow", text: "Daily Watch" }),
+      h("h1", { class: "planner__title", text: "What do you want to grow in?" }),
+      h("p", { class: "planner__lead", text: "Pick a ready-made week to start in seconds. Each day you get a short list of videos on that day's theme, from trusted creators, then you're done. No feed, no autoplay, no account." })));
+
+    var grid = h("div", { class: "starters" });
+    C.STARTERS.forEach(function (s) {
+      var days = h("ul", { class: "starter__days" });
+      DAYS.forEach(function (d) {
+        var x = s.plan.days[d];
+        days.appendChild(h("li", { class: x ? "" : "is-rest" },
+          h("span", { class: "starter__d", text: SHORT[d] }), h("span", { text: x ? x.theme : "Rest" })));
+      });
+      var names = [];
+      DAYS.forEach(function (d) { (s.plan.days[d] ? s.plan.days[d].creators : []).forEach(function (hd) {
+        var c = C.byHandle(hd); var n = c ? c.name.replace(/ \(.*\)$/, "") : hd;
+        if (names.indexOf(n) === -1) names.push(n);
+      }); });
+      var btn = h("button", { class: "starter", type: "button", "aria-label": s.name + ": preview this plan" },
+        h("span", { class: "starter__name", text: s.name }),
+        h("span", { class: "starter__blurb", text: s.blurb }),
+        days,
+        h("span", { class: "starter__creators", text: names.slice(0, 4).join(" · ") + (names.length > 4 ? " +" + (names.length - 4) : "") }),
+        h("span", { class: "starter__cta", text: "Preview this week →" }));
+      btn.addEventListener("click", function () { opts.onPick(s); });
+      grid.appendChild(btn);
+    });
+    root.appendChild(grid);
+
+    var build = h("a", { class: "btn btn--outline", href: "#plan", text: "Build my own week" });
+    root.appendChild(h("div", { class: "starters__own" },
+      h("div", {}, h("p", { class: "starters__owntitle", text: "Want something else?" }),
+        h("p", { class: "planner__privacy", text: "Choose your own themes and creators. You can also start from a plan above and change it." })),
+      build));
+    if (opts.onBuild) build.addEventListener("click", function (e) { e.preventDefault(); opts.onBuild(); });
+  }
+
   window.DWPlanner = {
     DAYS: DAYS, load: load, save: save, clear: clear, normalize: normalize, parseHandle: parseHandle,
     toWeek: toWeek, pick: pick, buildToday: buildToday, render: render, EXAMPLE: EXAMPLE,
-    buildIcs: buildIcs, googleCalendarUrl: googleCalendarUrl, renderReminder: renderReminder
+    buildIcs: buildIcs, googleCalendarUrl: googleCalendarUrl, renderReminder: renderReminder, renderStart: renderStart
   };
 })();

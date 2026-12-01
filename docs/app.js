@@ -615,7 +615,7 @@
     root.hidden = false;
     els.crumbDay.textContent = "Plan";
     document.title = "Plan your week · Daily Watch";
-    P.render(root, { plan: P.load(), onSave: resetHashAndReload, onCancel: resetHashAndReload });
+    P.render(root, { plan: P.load(), onSave: resetHashAndReload, onCancel: resetHashAndReload, helperUrl: HELPER });
     window.scrollTo(0, 0);
   }
 
@@ -647,13 +647,40 @@
         onUse: function (plan) { P.save(plan); resetHashAndReload(); },
         onCustomize: function (plan) {
           history.replaceState(null, "", location.pathname + "#plan");
-          P.render(root, { plan: plan, title: "Customise this plan, then save", onSave: resetHashAndReload, onCancel: resetHashAndReload });
+          P.render(root, { plan: plan, title: "Customise this plan, then save", onSave: resetHashAndReload, onCancel: resetHashAndReload, helperUrl: HELPER });
           window.scrollTo(0, 0);
         },
         onCancel: resetHashAndReload
       });
       window.scrollTo(0, 0);
     });
+  }
+
+  /** First screen for new visitors: pick a ready-made week, or build your own. */
+  function showStart() {
+    hidePage();
+    var root = $("planner");
+    root.hidden = false;
+    els.crumbDay.textContent = "Get started";
+    document.title = "Get started · Daily Watch";
+    P.renderStart(root, {
+      onPick: function (starter) {
+        history.replaceState(null, "", location.pathname + "#start");
+        els.crumbDay.textContent = starter.name;
+        window.DWShare.renderPreview(root, { plan: P.normalize(starter.plan), name: starter.name, from: "Daily Watch starter plan" }, {
+          onUse: function (plan) { P.save(plan); resetHashAndReload(); },
+          onCustomize: function (plan) {
+            history.replaceState(null, "", location.pathname + "#plan");
+            P.render(root, { plan: plan, title: "Make " + starter.name + " yours, then save", onSave: resetHashAndReload, onCancel: showStart, helperUrl: HELPER });
+            window.scrollTo(0, 0);
+          },
+          onCancel: showStart
+        });
+        window.scrollTo(0, 0);
+      },
+      onBuild: function () { history.replaceState(null, "", location.pathname + "#plan"); showPlanner(); }
+    });
+    window.scrollTo(0, 0);
   }
 
   function startVisitor() {
@@ -685,7 +712,7 @@
   if (HELPER && P) {
     $("footer-plan").hidden = false;
     window.addEventListener("hashchange", function () {
-      if (location.hash === "#plan" || location.hash.indexOf("#share=") === 0 ||
+      if (location.hash === "#plan" || location.hash === "#start" || location.hash.indexOf("#share=") === 0 ||
           (location.hash === "" && !$("planner").hidden)) location.reload();
     });
     $("share-plan").addEventListener("click", function () {
@@ -697,7 +724,10 @@
   var ownerLink = fromUrl();
   if (!ownerLink && HELPER && P) {
     if (window.DWShare && location.hash.indexOf("#share=") === 0) showShared();
-    else if (location.hash === "#plan" || !P.load()) showPlanner(); else startVisitor();
+    else if (location.hash === "#plan") showPlanner();
+    else if (location.hash === "#start" || !P.load()) {
+      if (window.DWCatalog && window.DWShare) showStart(); else showPlanner();
+    } else startVisitor();
   } else fetchToday().then(function (data) {
     var url = ownerLink;
     if (url && (!data || data.date !== url.date)) {

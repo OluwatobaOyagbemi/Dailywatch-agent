@@ -47,8 +47,8 @@ My first instinct was to build an app with calendar sync and push notifications.
 
 Anyone can open the live page, plan their week and start using it straight away:
 
-1. Open the page. First-time visitors see **Plan your week**.
-2. For each day, type a theme and the creators you trust (the part after `@` in `youtube.com/@name`). Leave a day blank or tick *Rest day* to skip it. Optionally add words to look for and a small task.
+1. Open the page. First-time visitors see **What do you want to grow in?**: six ready-made weeks (Faith & Growth, Career & Leadership, Money & Business, Health & Fitness, Learn to Code, Curious Mind). Tap one, check the week, and tap **Use this plan**. That's two taps to the first video. Or choose **Build my own week**.
+2. To build or change a week, give each day a theme and pick creators: type a name ("myles", "ted", "money") and choose from the suggestions, or paste a channel link. Each creator becomes a tag with their real name, and creators not in the suggestions are checked on YouTube, so typos are caught before saving. Leave a day blank or tick *Rest day* to skip it. Optionally add words to look for and a small task.
 3. Save. Each day, open the page (or add it to your home screen) and you get that day's short list.
 4. Optional: in **Daily reminder**, pick a time and add one repeating event to Apple Calendar, Outlook or Google Calendar. It repeats only on your planned days, and tapping it opens the page, so today's list comes to you without an account or notifications permission. Outlook users can also **Subscribe in Outlook**: the helper serves the reminder as a calendar link, so it lands in their Outlook account and the Outlook phone app.
 
