@@ -268,3 +268,29 @@ test("the same song uploaded twice (different IDs) is shown once", async () => {
   const body = await (await worker.fetch(req("creators=artist&q=SONGS&fill=0"), env, ctx)).json();
   assert.equal(body.videos.length, 1);
 });
+
+test("music channel whose latest 15 are all Shorts: full songs further down the uploads are found", async () => {
+  setup();
+  const shorts = Array.from({ length: 15 }, (_, i) => `<entry><yt:videoId>shrt${String(i).padStart(7, "0")}</yt:videoId><title>Clip ${i}</title>
+    <link rel="alternate" href="https://www.youtube.com/shorts/shrt${String(i).padStart(7, "0")}"/><author><name>Worship</name></author><published>${now}</published></entry>`).join("");
+  const lengths = { worship0001: "PT5M12S", worship0002: "PT0M50S" };
+  let searched = false;
+  globalThis.fetch = async (url) => {
+    const u = new URL(String(url));
+    if (u.pathname.endsWith("/channels")) return Response.json({ items: [{ id: "UC" + "w".repeat(22) }] });
+    if (u.pathname === "/feeds/videos.xml") return new Response(`<feed xmlns:yt="x">${shorts}</feed>`);
+    if (u.pathname.endsWith("/playlistItems")) {
+      assert.equal(u.searchParams.get("playlistId"), "UU" + "w".repeat(22));
+      return Response.json({ items: [
+        { snippet: { resourceId: { videoId: "worship0002" }, title: "Teaser", channelTitle: "Worship", publishedAt: now } },
+        { snippet: { resourceId: { videoId: "worship0001" }, title: "Way Maker (Live) worship song", channelTitle: "Worship", publishedAt: now } }] });
+    }
+    if (u.pathname.endsWith("/search")) { searched = true; return Response.json({ items: [] }); }
+    if (u.pathname.endsWith("/videos")) return Response.json({ items: u.searchParams.get("id").split(",").map((id) => ({
+      id, contentDetails: { duration: lengths[id] || "PT0M30S" }, status: { embeddable: true } })) });
+    throw new Error("unexpected " + url);
+  };
+  const body = await (await worker.fetch(req("creators=worship&q=worship songs"), env, ctx)).json();
+  assert.deepEqual(body.videos.map((v) => v.id), ["worship0001"], "full-length song found; Shorts and the 50s teaser dropped");
+  assert.equal(searched, false, "no 100-unit search needed when the uploads list has a match");
+});
