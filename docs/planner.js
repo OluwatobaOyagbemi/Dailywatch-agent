@@ -95,7 +95,7 @@
   // ── building today's session ──────────────────────────────────────────────
 
   function signature(plan, day) {
-    return JSON.stringify([day, plan.perDay, plan.budget, plan.fill]);
+    return JSON.stringify(["v2", day, plan.perDay, plan.budget, plan.fill]);   // bump "v2" to refresh everyone's cached day
   }
 
   function pick(candidates, n, budget) {
@@ -147,12 +147,14 @@
         var seen = new Set(history);
         var fresh = vids.filter(function (v) { return !seen.has(v.id); });
         var chosen = pick(fresh.length ? fresh : vids, plan.perDay, plan.budget);
+        base.overBudget = !chosen.length && vids.length > 0 && plan.budget > 0;
         base.videos = chosen;
         base.notices = (Array.isArray(body.notices) ? body.notices : []).slice(0, 3).map(function (n) { return cap(n, 160); });
 
         store.set(HISTORY_KEY, JSON.stringify(history.concat(chosen.map(function (v) { return v.id; })).slice(-400)));
         clearSessions(date);
-        store.set("dw:session:" + date, JSON.stringify({ sig: sig, session: base }));
+        // only keep a day that has videos: an empty day should be retried on the next visit
+        if (chosen.length) store.set("dw:session:" + date, JSON.stringify({ sig: sig, session: base }));
         return base;
       });
   }

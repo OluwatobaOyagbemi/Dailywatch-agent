@@ -553,12 +553,14 @@
     if (s.date && s.date < localToday()) notice("This is the session from " + prettyDate(s.date) + ". Today's arrives " + (s.send_time ? "around " + s.send_time : "later today") + ".");
   }
 
-  function emptyState(s, title, text) {
+  function emptyState(s, title, text, opts) {
+    opts = opts || {};
     els.main.setAttribute("aria-busy", "false");
     session = s && s.date ? s : { date: "", weekday: "", theme: "", prompt: "", week: (s && s.week) || [], videos: [] };
     els.title.textContent = s && s.theme ? s.theme : "No session today";
     els.crumbDay.textContent = s && s.weekday ? titleCase(s.weekday) : "Today";
     els.meta.textContent = "";
+    if (s && s.date) els.meta.appendChild(metaItem(ICON_CAL, prettyDate(s.date, { weekday: "long", month: "long", day: "numeric" })));
     els.avatar.className = "avatar";
     els.avatar.style.background = "var(--accent)";
     els.avatar.textContent = "☾";
@@ -569,7 +571,20 @@
     showState(title || (s && s.theme ? "Nothing new on this theme today" : "No session right now"),
       text || "Enjoy the time back. The next session arrives with your next daily message.", false);
     els.frame.classList.add("is-empty");
-    els.stateOverlay.firstElementChild.insertBefore(svgIcon(ICON_MOON, "icon state__icon"), els.stateTitle);
+    var box = els.stateOverlay.firstElementChild;
+    box.insertBefore(svgIcon(ICON_MOON, "icon state__icon"), els.stateTitle);
+    if (opts.reasons && opts.reasons.length) {
+      var ul = h("ul", { class: "state__reasons" });
+      opts.reasons.forEach(function (r) { ul.appendChild(h("li", { text: r })); });
+      box.appendChild(ul);
+    }
+    if (opts.actions && opts.actions.length) {
+      var row = h("div", { class: "state__actions" });
+      opts.actions.forEach(function (a, i) {
+        row.appendChild(h("a", { class: "btn " + (i ? "btn--outline" : "btn--primary"), href: a.href, text: a.text }));
+      });
+      box.appendChild(row);
+    }
   }
 
   function hydrateLater(urlSession) {
@@ -689,12 +704,16 @@
     try { P.renderReminder($("reminder"), P.load(), location.origin + location.pathname, HELPER); } catch (e) { /* optional */ }
     P.buildToday(P.load(), today, weekdayOf(today), HELPER).then(function (s) {
       if (s.rest) {
-        emptyState(s, "Rest day", "No session today. Enjoy the time back, and come back tomorrow.");
+        emptyState(s, "Rest day", "No session today. Enjoy the time back, and come back tomorrow.", { actions: [{ text: "Edit plan", href: "#plan" }] });
         els.title.textContent = "Rest day";
         return;
       }
       if (!s.videos.length) {
-        emptyState(s, "Nothing to watch today", "Nothing from your creators fits this theme and your daily time limit. Try adding a creator, or raise the limit in Edit plan.");
+        emptyState(s, "Nothing to watch today",
+          s.overBudget
+            ? "Your creators have videos for this theme, but each is longer than your daily time limit. Raise the limit in Edit plan, or add another creator."
+            : "Your creators haven't posted full-length videos that fit \u201c" + s.theme + "\u201d lately. Adding one or two more creators usually fixes this.",
+          { reasons: s.notices || [], actions: [{ text: "Edit plan", href: "#plan" }, { text: "Try a starter plan", href: "#start" }] });
         return;
       }
       start(s);

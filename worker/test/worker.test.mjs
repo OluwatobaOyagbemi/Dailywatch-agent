@@ -212,3 +212,59 @@ test("channel lookup: found, not found, bad handle, thumbnails restricted", asyn
   assert.equal((await get("handle=bad handle!")).status, 400);
   assert.equal((await (await get("handle=evil")).json()).thumb, "", "only YouTube image hosts are allowed");
 });
+
+// ── songs / shorts / fallbacks (regression: an empty "Songs" day) ───────────
+
+function musicSetup({ searchItems = [] } = {}) {
+  setup();
+  const feed = `<?xml version="1.0"?><feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+    <entry><yt:videoId>song0000001</yt:videoId><title>New single (official video)</title><link rel="alternate" href="https://www.youtube.com/watch?v=song0000001"/>
+      <author><name>Artist</name></author><published>${now}</published></entry>
+    <entry><yt:videoId>short000001</yt:videoId><title>Behind the song #shorts</title><link rel="alternate" href="https://www.youtube.com/shorts/short000001"/>
+      <author><name>Artist</name></author><published>${now}</published></entry>
+  </feed>`;
+  const lengths = { song0000001: "PT3M20S", short000001: "PT2M10S", srch0000001: "PT0M40S", song0000002: "PT4M5S" };
+  globalThis.fetch = async (url) => {
+    const u = new URL(String(url));
+    if (u.pathname.endsWith("/channels")) return Response.json({ items: [{ id: "UC" + "m".repeat(22) }] });
+    if (u.pathname === "/feeds/videos.xml") return new Response(feed);
+    if (u.pathname.endsWith("/search")) return Response.json({ items: searchItems });
+    if (u.pathname.endsWith("/videos")) return Response.json({ items: u.searchParams.get("id").split(",").map((id) => ({
+      id, contentDetails: { duration: lengths[id] || "PT5M" }, status: { embeddable: true } })) });
+    throw new Error("unexpected " + url);
+  };
+}
+
+test("songs: a 3-minute song is kept and a feed-marked Short is dropped", async () => {
+  musicSetup();
+  const body = await (await worker.fetch(req("creators=artist&q=new single"), env, ctx)).json();
+  assert.deepEqual(body.videos.map((v) => v.id), ["song0000001"]);
+});
+
+test("fallback: when older matches are all too short, the latest full videos are used", async () => {
+  musicSetup({ searchItems: [{ id: { videoId: "srch0000001" }, snippet: { title: "Songs", channelTitle: "Artist", publishedAt: old } }] });
+  const body = await (await worker.fetch(req("creators=artist&q=SONGS&fill=1"), env, ctx)).json();
+  assert.deepEqual(body.videos.map((v) => v.id), ["song0000001"]);
+  assert.equal(body.videos[0].latest, true);
+  assert.match(body.notices.join(" "), /latest videos are included/);
+});
+
+test("duplicates from search are removed, and an empty creator gets a clear notice", async () => {
+  const dup = { id: { videoId: "song0000002" }, snippet: { title: "Songs live", channelTitle: "Artist", publishedAt: old } };
+  musicSetup({ searchItems: [dup, dup] });
+  const body = await (await worker.fetch(req("creators=artist&q=SONGS&fill=0"), env, ctx)).json();
+  assert.deepEqual(body.videos.map((v) => v.id), ["song0000002"]);
+  musicSetup({ searchItems: [] });
+  const none = await (await worker.fetch(req("creators=artist&q=gardening&fill=0"), env, ctx)).json();
+  assert.equal(none.videos.length, 0);
+  assert.match(none.notices.join(" "), /no recent full-length videos that fit "gardening"/);
+});
+
+test("the same song uploaded twice (different IDs) is shown once", async () => {
+  assert.equal(lib.titleKey("Nathaniel Bassey - Someone's at the Door (HD)"), lib.titleKey("Nathaniel Bassey - Someone's at the Door"));
+  musicSetup({ searchItems: [
+    { id: { videoId: "song0000002" }, snippet: { title: "Live Songs (HD)", channelTitle: "Artist", publishedAt: old } },
+    { id: { videoId: "song0000003" }, snippet: { title: "Live Songs", channelTitle: "Artist", publishedAt: old } }] });
+  const body = await (await worker.fetch(req("creators=artist&q=SONGS&fill=0"), env, ctx)).json();
+  assert.equal(body.videos.length, 1);
+});

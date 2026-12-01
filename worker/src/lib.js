@@ -44,7 +44,7 @@ export function parseSessionParams(params) {
     creators,
     keywords: q,
     maxAgeDays: int("age", 60, 1, 3650),
-    minMinutes: int("min", 4, 0, 600),
+    minMinutes: int("min", 1, 0, 600),
     fill: params.get("fill") !== "0",
   };
 }
@@ -95,6 +95,8 @@ export function parseFeed(xml) {
       channel: cleanText(tag(entry, "name"), 80),
       published: new Date(published).toISOString(),
       description: cleanText(tag(entry, "media:description"), 500),
+      // the feed links Shorts as youtube.com/shorts/<id>: free, exact Shorts detection
+      short: /<link[^>]+href="https:\/\/www\.youtube\.com\/shorts\//.test(entry),
     });
   }
   return out;
@@ -121,6 +123,11 @@ export function onThemeRecent(videos, words, maxAgeDays, now = Date.now()) {
   return videos
     .filter((v) => Date.parse(v.published) >= cutoff && themeScore(v, words) > 0)
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+}
+
+/** Same song uploaded twice ("Song (HD)" / "Song [Official]") -> same key. */
+export function titleKey(title) {
+  return String(title || "").toLowerCase().replace(/[\(\[][^\)\]]*[\)\]]/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
 /** The public shape of a video in the response: only these fields leave the service. */

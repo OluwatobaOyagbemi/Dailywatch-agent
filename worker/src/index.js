@@ -14,7 +14,7 @@
 import {
   CHANNEL_ID_RE, ValidationError, keywordsOf, onThemeRecent, parseFeed, parseSessionParams,
   publicVideo, roundRobin, isoDurationToMinutes, cleanText, VIDEO_ID_RE,
-  parseReminderParams, buildReminderIcs, parseHandle,
+  parseReminderParams, buildReminderIcs, parseHandle, titleKey,
 } from "./lib.js";
 
 const YT = "https://www.googleapis.com/youtube/v3";
@@ -71,39 +71,62 @@ export default {
 async function buildSession(params, env, ctx) {
   const words = keywordsOf(params.keywords);
   const notices = [];
+  const theme = params.keywords.length > 40 ? params.keywords.slice(0, 40) + "…" : params.keywords;
+  const cutoff = Date.now() - params.maxAgeDays * 86400000;
   let searches = 0;
 
-  const perCreator = await Promise.all(params.creators.map(async (handle) => {
+  // 1) channels and their public feeds (no API quota for feeds)
+  const creators = await Promise.all(params.creators.map(async (handle) => {
     const channelId = await resolveHandle(handle, env, ctx).catch((e) => { if (e instanceof QuotaError) throw e; return null; });
-    if (!channelId) { notices.push(`@${handle} wasn't found on YouTube.`); return []; }
-
-    const feed = await fetchFeed(channelId).catch(() => []);
-    let picks = onThemeRecent(feed, words, params.maxAgeDays);
-    if (!picks.length && searches < MAX_SEARCHES) {
-      searches += 1;
-      const cutoff = Date.now() - params.maxAgeDays * 86400000;
-      picks = (await searchOlder(channelId, params.keywords, env, ctx).catch(() => []))
-        .map((v) => ({ ...v, older: Date.parse(v.published) < cutoff }));
-    }
-    if (!picks.length && params.fill) {
-      picks = feed.slice(0, 3).map((v) => ({ ...v, latest: true }));
-      if (picks.length) notices.push(`Nothing on this theme from @${handle} lately, so their latest uploads are included.`);
-    }
-    return picks.slice(0, 6);
+    if (!channelId) return { handle, missing: true, feed: [] };
+    return { handle, channelId, feed: await fetchFeed(channelId).catch(() => []) };
   }));
 
-  // Lengths + embeddability, and drop Shorts / clips under the minimum.
-  const all = perCreator.flat();
-  const details = await videoDetails(all.map((v) => v.id), env).catch((e) => { if (e instanceof QuotaError) throw e; return {}; });
-  const keep = (v) => {
+  // 2) lengths for every feed video in one go, so each fallback below is judged on real, playable videos
+  const details = {};
+  const addDetails = async (vids) => {
+    const ids = vids.map((v) => v.id).filter((id) => !(id in details));
+    for (let i = 0; i < ids.length; i += 50) {
+      Object.assign(details, await videoDetails(ids.slice(i, i + 50), env).catch((e) => { if (e instanceof QuotaError) throw e; return {}; }));
+    }
+  };
+  await addDetails(creators.flatMap((c) => c.feed));
+  const playable = (v) => {
+    if (v.short) return false;                            // marked as a Short in the feed
     const d = details[v.id];
-    if (!d) return params.minMinutes === 0;
+    if (!d) return false;
     v.minutes = d.minutes;
     v.embeddable = d.embeddable;
-    return d.minutes >= params.minMinutes;
+    return d.minutes >= params.minMinutes;               // default 1 min: drops clips, keeps songs
   };
-  const filtered = perCreator.map((list) => list.filter(keep));
-  return { videos: roundRobin(filtered).slice(0, 20).map(publicVideo), notices };
+
+  // 3) per creator: recent on-theme -> older on-theme -> (optional) latest uploads
+  const seen = new Set();
+  const fresh = (list) => list.filter((v) => {
+    const keys = [v.id, "t:" + titleKey(v.title)];
+    if (keys.some((k) => seen.has(k))) return false;
+    keys.forEach((k) => seen.add(k));
+    return true;
+  });
+  const perCreator = [];
+  for (const c of creators) {
+    if (c.missing) { notices.push(`@${c.handle} wasn't found on YouTube. Check the name in Edit plan.`); continue; }
+    let picks = onThemeRecent(c.feed, words, params.maxAgeDays).filter(playable);
+    if (!picks.length && searches < MAX_SEARCHES) {
+      searches += 1;
+      const older = await searchOlder(c.channelId, params.keywords, env, ctx).catch(() => []);
+      await addDetails(older);
+      picks = older.filter(playable).map((v) => ({ ...v, older: Date.parse(v.published) < cutoff }));
+    }
+    if (!picks.length && params.fill) {
+      picks = c.feed.filter(playable).slice(0, 3).map((v) => ({ ...v, latest: true }));
+      if (picks.length) notices.push(`Nothing about "${theme}" from @${c.handle} lately, so their latest videos are included.`);
+    }
+    picks = fresh(picks);
+    if (!picks.length) notices.push(`@${c.handle} has no recent full-length videos that fit "${theme}".`);
+    perCreator.push(picks.slice(0, 6));
+  }
+  return { videos: roundRobin(perCreator).slice(0, 20).map(publicVideo), notices };
 }
 
 // Calendar feed for "Subscribe in Outlook" (fetched by calendar servers, so no CORS needed).
