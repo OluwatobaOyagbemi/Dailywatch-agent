@@ -53,9 +53,13 @@
     ["philipp-humm", "Philipp Humm", "public speaking communication"],
     ["JoyceDaniels", "Joyce Daniels", "public speaking communication"],
     ["CharismaonCommand", "Charisma on Command", "communication confidence social skills"],
-    ["andycrowley", "Andy Guitar", "music guitar lessons"],
-    ["justinguitar", "JustinGuitar", "music guitar lessons"],
-    ["MarcusVeltri", "Marcus Veltri", "music piano"]
+    ["andycrowley", "Andy Guitar", "music guitar lessons songs"],
+    ["justinguitar", "JustinGuitar", "music guitar lessons songs"],
+    ["MarcusVeltri", "Marcus Veltri", "music piano songs"],
+    ["elevationworship", "Elevation Worship", "music songs worship gospel faith"],
+    ["hillsongworship", "Hillsong Worship", "music songs worship gospel faith"],
+    ["MosesBliss", "Moses Bliss", "music songs worship gospel faith"],
+    ["DunsinOyekan", "Dunsin Oyekan", "music songs worship gospel faith"]
   ].map(function (c) { return { handle: c[0], name: c[1], topics: c[2] }; });
 
   function day(theme, creators, keywords, task) {
@@ -136,9 +140,10 @@
     CREATORS.forEach(function (c) {
       if (ex[c.handle.toLowerCase()]) return;
       var name = c.name.toLowerCase(), handle = c.handle.toLowerCase();
+      var stem = q.length > 4 ? q.replace(/s$/, "") : q;    // "songs" also matches "song"
       var score = name.indexOf(q) === 0 || handle.indexOf(q) === 0 ? 3
         : name.indexOf(q) !== -1 || handle.indexOf(q) !== -1 ? 2
-        : c.topics.indexOf(q) !== -1 ? 1 : 0;
+        : (c.topics.indexOf(q) !== -1 || c.topics.indexOf(stem) !== -1) ? 1 : 0;
       if (score) scored.push({ c: c, s: score });
     });
     scored.sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); });
@@ -151,5 +156,14 @@
     return null;
   }
 
-  window.DWCatalog = { CREATORS: CREATORS, STARTERS: STARTERS, suggest: suggest, byHandle: byHandle };
+  /** Creators who post about a theme ("SONGS", "money and business"), best matches first. */
+  function forTheme(text, exclude, limit) {
+    var seen = {}, out = [];
+    String(text || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }).forEach(function (w) {
+      suggest(w, exclude, 10).forEach(function (c) { if (!seen[c.handle]) { seen[c.handle] = true; out.push(c); } });
+    });
+    return out.slice(0, limit || 4);
+  }
+
+  window.DWCatalog = { CREATORS: CREATORS, STARTERS: STARTERS, suggest: suggest, byHandle: byHandle, forTheme: forTheme };
 })();

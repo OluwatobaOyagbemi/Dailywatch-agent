@@ -47,19 +47,19 @@ export default {
     }
 
     // Edge cache keyed on the normalised request, so the same plan shares one result for an hour.
-    const cacheKey = new Request(`https://cache.dailywatch/session?${new URLSearchParams({
+    const cacheKey = new Request(`https://cache.dailywatch/session2?${new URLSearchParams({
       c: params.creators.map((c) => c.toLowerCase()).join(","), q: params.keywords.toLowerCase(),
       a: params.maxAgeDays, m: params.minMinutes, f: params.fill ? 1 : 0,
     })}`);
     const cache = caches.default;
     const hit = await cache.match(cacheKey);
-    if (hit) return withHeaders(hit, cors);
+    if (hit) return withHeaders(hit, { ...cors, "Cache-Control": "no-store" });
 
     try {
       const body = await buildSession(params, env, ctx);
       const res = json(body, 200, { "Cache-Control": `public, max-age=${SESSION_TTL}` });
       ctx.waitUntil(cache.put(cacheKey, res.clone()));
-      return withHeaders(res, cors);
+      return withHeaders(res, { ...cors, "Cache-Control": "no-store" });
     } catch (e) {
       // Never echo upstream errors: they can contain the API key in a URL.
       if (e instanceof QuotaError) return json({ error: "Daily video limit reached. Please try again tomorrow." }, 503, cors);
@@ -79,7 +79,17 @@ async function buildSession(params, env, ctx) {
   const creators = await Promise.all(params.creators.map(async (handle) => {
     const channelId = await resolveHandle(handle, env, ctx).catch((e) => { if (e instanceof QuotaError) throw e; return null; });
     if (!channelId) return { handle, missing: true, feed: [] };
-    return { handle, channelId, feed: await fetchFeed(channelId).catch(() => []) };
+    const [feed, uploads] = await Promise.all([
+      fetchFeed(channelId).catch(() => []),
+      fetchUploads(channelId, env).catch((e) => { if (e instanceof QuotaError) throw e; return []; }),
+    ]);
+    // The free feed only lists the latest 15 uploads, which for music channels can all be Shorts.
+    // The uploads list goes deeper (30 videos, 1 API unit); the feed still tells us which are Shorts.
+    const byId = new Map();
+    for (const v of uploads) byId.set(v.id, { ...v, fromFeed: false });
+    for (const v of feed) byId.set(v.id, { ...(byId.get(v.id) || {}), ...v, fromFeed: true });
+    const all = [...byId.values()].sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+    return { handle, channelId, feed: all };
   }));
 
   // 2) lengths for every feed video in one go, so each fallback below is judged on real, playable videos
@@ -97,7 +107,9 @@ async function buildSession(params, env, ctx) {
     if (!d) return false;
     v.minutes = d.minutes;
     v.embeddable = d.embeddable;
-    return d.minutes >= params.minMinutes;               // default 1 min: drops clips, keeps songs
+    // Videos the feed didn't cover could be Shorts (up to 3 min); most are under 2 min.
+    const floor = v.fromFeed ? params.minMinutes : Math.max(params.minMinutes, 2);
+    return d.minutes >= floor;                           // default 1 min: drops clips, keeps songs
   };
 
   // 3) per creator: recent on-theme -> older on-theme -> (optional) latest uploads
@@ -112,6 +124,10 @@ async function buildSession(params, env, ctx) {
   for (const c of creators) {
     if (c.missing) { notices.push(`@${c.handle} wasn't found on YouTube. Check the name in Edit plan.`); continue; }
     let picks = onThemeRecent(c.feed, words, params.maxAgeDays).filter(playable);
+    if (!picks.length) {
+      picks = onThemeRecent(c.feed, words, 36500).filter(playable)
+        .map((v) => ({ ...v, older: Date.parse(v.published) < cutoff }));
+    }
     if (!picks.length && searches < MAX_SEARCHES) {
       searches += 1;
       const older = await searchOlder(c.channelId, params.keywords, env, ctx).catch(() => []);
@@ -217,9 +233,10 @@ async function fetchFeed(channelId) {
 }
 
 async function searchOlder(channelId, keywords, env, ctx) {
-  return cached(`search/${channelId}/${encodeURIComponent(keywords.toLowerCase())}`, SEARCH_TTL, ctx, async () => {
+  return cached(`search2/${channelId}/${encodeURIComponent(keywords.toLowerCase())}`, SEARCH_TTL, ctx, async () => {
     const data = await ytApi("search", {
-      part: "snippet", channelId, q: keywords, type: "video", order: "date", maxResults: "8",
+      part: "snippet", channelId, q: keywords, type: "video", order: "date", maxResults: "25",
+      videoDuration: "medium",   // 4–20 min: skips Shorts, which crowd out songs on music channels
     }, env);
     return (data?.items || []).map((it) => ({
       id: it?.id?.videoId,
@@ -229,6 +246,18 @@ async function searchOlder(channelId, keywords, env, ctx) {
       description: "",
     })).filter((v) => VIDEO_ID_RE.test(v.id || ""));
   });
+}
+
+async function fetchUploads(channelId, env) {
+  // Every channel's uploads playlist is its ID with "UC" swapped for "UU".
+  const data = await ytApi("playlistItems", { part: "snippet", playlistId: "UU" + channelId.slice(2), maxResults: "30" }, env);
+  return (data?.items || []).map((it) => ({
+    id: it?.snippet?.resourceId?.videoId,
+    title: cleanText(decodeEntities(it?.snippet?.title), 150) || "(untitled)",
+    channel: cleanText(decodeEntities(it?.snippet?.channelTitle), 80),
+    published: it?.snippet?.publishedAt || "",
+    description: cleanText(decodeEntities(it?.snippet?.description), 500),
+  })).filter((v) => VIDEO_ID_RE.test(v.id || "") && Number.isFinite(Date.parse(v.published)));
 }
 
 async function videoDetails(ids, env) {

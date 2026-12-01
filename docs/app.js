@@ -578,10 +578,13 @@
       opts.reasons.forEach(function (r) { ul.appendChild(h("li", { text: r })); });
       box.appendChild(ul);
     }
+    if (opts.extra) box.appendChild(opts.extra);
     if (opts.actions && opts.actions.length) {
       var row = h("div", { class: "state__actions" });
       opts.actions.forEach(function (a, i) {
-        row.appendChild(h("a", { class: "btn " + (i ? "btn--outline" : "btn--primary"), href: a.href, text: a.text }));
+        var el = h("a", { class: "btn " + (i ? "btn--outline" : "btn--primary"), href: a.href || "#", text: a.text });
+        if (a.onClick) el.addEventListener("click", function (e) { e.preventDefault(); a.onClick(); });
+        row.appendChild(el);
       });
       box.appendChild(row);
     }
@@ -698,13 +701,47 @@
     window.scrollTo(0, 0);
   }
 
-  function startVisitor() {
+  /** "Creators who post about <theme>" with one-tap Add buttons, for an empty day. */
+  function themeSuggestions(weekday, theme) {
+    var C = window.DWCatalog, plan = P.load();
+    if (!C || !plan || !plan.days[weekday]) return null;
+    var picks = C.forTheme(theme + " " + (plan.days[weekday].keywords || ""), plan.days[weekday].creators, 4);
+    if (!picks.length) return null;
+    var list = h("div", { class: "suggest" }, h("p", { class: "suggest__title", text: "Creators who post about \u201c" + theme + "\u201d" }));
+    picks.forEach(function (c) {
+      var add = h("button", { class: "btn btn--primary btn--sm", type: "button", text: "+ Add" });
+      add.addEventListener("click", function () {
+        var p = P.load();
+        if (p.days[weekday].creators.length >= 10) return;
+        p.days[weekday].creators.push(c.handle);
+        P.save(p);
+        try { localStorage.removeItem("dw:session:" + localToday()); } catch (e) { /* ok */ }
+        location.reload();
+      });
+      list.appendChild(h("div", { class: "suggest__row" },
+        h("span", { class: "suggest__name", text: c.name }), add));
+    });
+    return list;
+  }
+
+  function nextPlannedDay(plan, from) {
+    var i = DAYS.indexOf(from);
+    for (var k = 1; k <= 7; k++) { var d = DAYS[(i + k) % 7]; if (plan.days[d]) return d; }
+    return "";
+  }
+
+  function startVisitor(dayOverride) {
     var today = localToday();
-    els.crumbDay.textContent = titleCase(weekdayOf(today));
+    var weekday = dayOverride || weekdayOf(today);
+    els.crumbDay.textContent = titleCase(weekday);
     try { P.renderReminder($("reminder"), P.load(), location.origin + location.pathname, HELPER); } catch (e) { /* optional */ }
-    P.buildToday(P.load(), today, weekdayOf(today), HELPER).then(function (s) {
+    P.buildToday(P.load(), today, weekday, HELPER).then(function (s) {
       if (s.rest) {
-        emptyState(s, "Rest day", "No session today. Enjoy the time back, and come back tomorrow.", { actions: [{ text: "Edit plan", href: "#plan" }] });
+        var next = nextPlannedDay(P.load(), weekday);
+        var nextTheme = next ? P.load().days[next].theme : "";
+        emptyState(s, "Rest day", "Today is a rest day in your plan. Enjoy the time back, or watch the next theme early.", {
+          actions: (next ? [{ text: "Watch \u201c" + nextTheme + "\u201d now", href: "#day=" + next }] : []).concat([{ text: "Edit plan", href: "#plan" }])
+        });
         els.title.textContent = "Rest day";
         return;
       }
@@ -713,7 +750,8 @@
           s.overBudget
             ? "Your creators have videos for this theme, but each is longer than your daily time limit. Raise the limit in Edit plan, or add another creator."
             : "Your creators haven't posted full-length videos that fit \u201c" + s.theme + "\u201d lately. Adding one or two more creators usually fixes this.",
-          { reasons: s.notices || [], actions: [{ text: "Edit plan", href: "#plan" }, { text: "Try a starter plan", href: "#start" }] });
+          { reasons: s.notices || [], extra: themeSuggestions(weekday, s.theme),
+            actions: [{ text: "Edit plan", href: "#plan" }, { text: "Try a starter plan", href: "#start" }] });
         return;
       }
       start(s);
@@ -732,6 +770,7 @@
     $("footer-plan").hidden = false;
     window.addEventListener("hashchange", function () {
       if (location.hash === "#plan" || location.hash === "#start" || location.hash.indexOf("#share=") === 0 ||
+          location.hash.indexOf("#day=") === 0 ||
           (location.hash === "" && !$("planner").hidden)) location.reload();
     });
     $("share-plan").addEventListener("click", function () {
@@ -746,7 +785,10 @@
     else if (location.hash === "#plan") showPlanner();
     else if (location.hash === "#start" || !P.load()) {
       if (window.DWCatalog && window.DWShare) showStart(); else showPlanner();
-    } else startVisitor();
+    } else {
+      var m = location.hash.match(/^#day=([a-z]+)$/);
+      startVisitor(m && DAYS.indexOf(m[1]) !== -1 && P.load().days[m[1]] ? m[1] : "");
+    }
   } else fetchToday().then(function (data) {
     var url = ownerLink;
     if (url && (!data || data.date !== url.date)) {

@@ -132,7 +132,7 @@
     } catch (e) { /* rebuild */ }
 
     var qs = new URLSearchParams({ creators: day.creators.join(","), q: day.keywords || day.theme, fill: plan.fill ? "1" : "0" });
-    return fetch(helperUrl + "/session?" + qs.toString(), { headers: { Accept: "application/json" } })
+    return fetch(helperUrl + "/session?" + qs.toString(), { headers: { Accept: "application/json" }, cache: "no-store" })
       .catch(function () { throw new Error("Couldn't reach the video service. Check your connection and try again."); })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (body) {
