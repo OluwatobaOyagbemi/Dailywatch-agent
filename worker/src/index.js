@@ -14,7 +14,7 @@
 import {
   CHANNEL_ID_RE, ValidationError, keywordsOf, onThemeRecent, parseFeed, parseSessionParams,
   publicVideo, roundRobin, isoDurationToMinutes, cleanText, VIDEO_ID_RE,
-  parseReminderParams, buildReminderIcs,
+  parseReminderParams, buildReminderIcs, parseHandle,
 } from "./lib.js";
 
 const YT = "https://www.googleapis.com/youtube/v3";
@@ -34,8 +34,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/health") return json({ ok: true }, 200, cors);
     if (url.pathname === "/reminder.ics") return reminderFeed(url, env);
-    if (url.pathname !== "/session") return json({ error: "Not found." }, 404, cors);
+    if (url.pathname !== "/session" && url.pathname !== "/channel") return json({ error: "Not found." }, 404, cors);
     if (!env.YOUTUBE_API_KEY) return json({ error: "The helper isn't configured yet." }, 503, cors);
+    if (url.pathname === "/channel") return channelInfo(url, env, ctx, cors);
 
     let params;
     try {
@@ -124,6 +125,31 @@ function reminderFeed(url, env) {
       "X-Content-Type-Options": "nosniff",
     },
   });
+}
+
+// GET /channel?handle=TED -> { found, handle, title, thumb }. Lets the planner confirm a creator
+// exists and show their real name. 1 API unit, cached for 30 days per handle.
+async function channelInfo(url, env, ctx, cors) {
+  const handle = parseHandle(url.searchParams.get("handle") || "");
+  if (!handle) return json({ error: "That isn't a YouTube handle." }, 400, cors);
+  try {
+    const info = await cached(`channel/${handle.toLowerCase()}`, HANDLE_TTL, ctx, async () => {
+      const data = await ytApi("channels", { part: "snippet", forHandle: handle }, env);
+      const it = data?.items?.[0];
+      if (!it || !CHANNEL_ID_RE.test(it.id || "")) return { found: false, handle };
+      const thumb = it?.snippet?.thumbnails?.default?.url || "";
+      return {
+        found: true,
+        handle: (it?.snippet?.customUrl || "@" + handle).replace(/^@/, ""),
+        title: cleanText(decodeEntities(it?.snippet?.title), 80),
+        thumb: /^https:\/\/yt3\.(ggpht|googleusercontent)\.com\//.test(thumb) ? thumb : "",
+      };
+    });
+    return json(info, 200, { ...cors, "Cache-Control": "public, max-age=86400" });
+  } catch (e) {
+    if (e instanceof QuotaError) return json({ error: "Daily limit reached. Please try again tomorrow." }, 503, cors);
+    return json({ error: "Couldn't check that creator right now." }, 502, cors);
+  }
 }
 
 // ── upstream calls ─────────────────────────────────────────────────────────

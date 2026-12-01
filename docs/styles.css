@@ -583,3 +583,68 @@ kbd {
 .shared__made a { font-weight: 600; }
 @media (max-width: 520px) { .shared__day { grid-template-columns: 1fr; gap: 4px; } }
 .planner__actions + .planner__privacy { margin-top: 12px; }
+
+/* ── starter plans ────────────────────────────────────────────────────────── */
+.starters { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .starters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .starters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.starter {
+  display: grid; gap: 8px; align-content: start; text-align: left; padding: 16px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-card); color: var(--text); font: inherit;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.starter:hover { border-color: var(--accent); transform: translateY(-1px); }
+.starter__name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.starter__blurb { font-size: 13.5px; color: var(--text-2); }
+.starter__days { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; color: var(--text-2); }
+.starter__days li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; }
+.starter__days li span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.starter__days li.is-rest { color: var(--text-3); font-style: italic; }
+.starter__d { color: var(--text-3); font-weight: 600; font-style: normal; }
+.starter__creators { font-size: 12px; color: var(--accent-text); }
+.starter__cta { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--accent-text); }
+.starters__own {
+  margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+}
+.starters__owntitle { font-weight: 600; font-size: 14.5px; }
+.planner__switch { font-size: 13.5px; color: var(--text-2); }
+.planner__switch a { font-weight: 600; }
+
+/* ── creator picker ───────────────────────────────────────────────────────── */
+.picker__wrap { position: relative; }
+.picker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 38px; padding: 4px 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: text;
+}
+.picker:focus-within { border-color: var(--accent); box-shadow: var(--focus); }
+.picker__tags { display: contents; }
+.picker__input { flex: 1 1 140px; min-width: 120px; height: 28px; border: 0; outline: none; padding: 0 4px;
+  font: inherit; font-size: 14px; color: var(--text); background: transparent; }
+.picker__input::placeholder { color: var(--text-3); }
+.picker__tag {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%; height: 26px; padding: 0 4px 0 9px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 12.5px; font-weight: 600;
+}
+.picker__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker__ok { font-size: 11px; }
+.picker__tag--checking { background: var(--surface-2); color: var(--text-2); }
+.picker__tag--missing { background: #ffebe9; color: #cf222e; }
+.picker__warn { font-size: 11px; font-weight: 500; }
+.picker__remove { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: transparent;
+  color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.picker__remove:hover { background: rgba(0, 0, 0, 0.08); }
+.picker__list {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
+  max-height: 260px; overflow-y: auto;
+}
+.picker__option { display: grid; gap: 1px; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.picker__option:hover, .picker__option.is-active { background: var(--accent-soft); }
+.picker__optname { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.picker__optsub { font-size: 12px; color: var(--text-3); }
+.pf .picker__input, .pf .picker__input:focus {
+  width: auto; height: 28px; padding: 0 4px; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+}
+.picker__tag--missing { background: color-mix(in srgb, #cf222e 12%, var(--surface)); }

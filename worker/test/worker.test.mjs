@@ -189,3 +189,26 @@ test("offsetAt handles DST and fixed zones", () => {
   assert.equal(lib.offsetAt("Africa/Lagos", Date.UTC(2026, 6, 15, 12)), 60);
   assert.equal(lib.offsetAt("Asia/Kolkata", Date.UTC(2026, 6, 15, 12)), 330);
 });
+
+// ── channel lookup ─────────────────────────────────────────────────────────
+
+test("channel lookup: found, not found, bad handle, thumbnails restricted", async () => {
+  setup();
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = new URL(String(url));
+    if (u.pathname.endsWith("/channels") && u.searchParams.get("part") === "snippet") {
+      const h = u.searchParams.get("forHandle");
+      if (h === "missing") return Response.json({ items: [] });
+      return Response.json({ items: [{ id: "UC" + "x".repeat(22), snippet: { title: "Myles &amp; Co", customUrl: "@" + h.toLowerCase(),
+        thumbnails: { default: { url: h === "evil" ? "https://evil.example/x.png" : "https://yt3.ggpht.com/abc" } } } }] });
+    }
+    return realFetch(url);
+  };
+  const get = async (qs) => worker.fetch(new Request(`https://helper.example/channel?${qs}`, { headers: { Origin: "https://site.github.io" } }), env, ctx);
+  const ok = await (await get("handle=@MunroeGlobal")).json();
+  assert.deepEqual(ok, { found: true, handle: "munroeglobal", title: "Myles & Co", thumb: "https://yt3.ggpht.com/abc" });
+  assert.equal((await (await get("handle=missing")).json()).found, false);
+  assert.equal((await get("handle=bad handle!")).status, 400);
+  assert.equal((await (await get("handle=evil")).json()).thumb, "", "only YouTube image hosts are allowed");
+});
