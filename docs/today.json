@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-30",
-  "weekday": "monday",
-  "theme": "Public Speaking and Communication",
+  "date": "2026-12-04",
+  "weekday": "friday",
+  "theme": "Men's Conference and Fatherhood",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Record a 60-second voice note explaining one idea from today's video.",
+  "task": "Write one sentence about the man and father you're becoming, and one action toward it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "bVh4r2YWK5M",
-      "title": "The Couples Therapists Who Nearly Got Divorced | Harville Hendrix | TED",
-      "channel": "TED",
-      "minutes": 13.63,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-11-16",
-      "note": ""
-    },
-    {
-      "id": "eKyZu1X2Fwk",
-      "title": "How to Answer Any Question (Even If You Don’t Know the Answer)",
-      "channel": "Philipp Humm",
-      "minutes": 8.48,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-11-27",
-      "note": ""
-    },
-    {
-      "id": "Z00iau1nJnE",
-      "title": "Day 25 WISER 2022 with Joyce Daniels",
-      "channel": "Joyce Daniels",
-      "minutes": 61.45,
+      "id": "0xPyyoA4QIs",
+      "title": "The Generational Power of Fathers | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 76.45,
       "embeddable": true,
       "older": true,
-      "published": "2022-12-25",
+      "published": "2019-10-06",
       "note": ""
     },
     {
-      "id": "xfB4_HRL7iQ",
-      "title": "Fine vita: il diritto di scegliere | Matteo Mainardi | TEDxReggio Emilia",
-      "channel": "TEDx Talks",
-      "minutes": 15.22,
+      "id": "XRXcN6UDX_A",
+      "title": "Discovering The Principles of Effective Fathering | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 67.05,
       "embeddable": true,
-      "older": false,
-      "published": "2026-11-30",
+      "older": true,
+      "published": "2019-10-02",
       "note": ""
     },
     {
-      "id": "84wVmiEl7Dg",
-      "title": "I Can’t Speak. Here’s How I Get People to Listen | Jessica Irwin | TED",
-      "channel": "TED",
-      "minutes": 6.38,
+      "id": "a7N4theSZ6k",
+      "title": "The Responsibilities of A Perfect Father | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 41.72,
       "embeddable": true,
-      "older": false,
-      "published": "2026-11-06",
+      "older": true,
+      "published": "2019-09-29",
+      "note": ""
+    },
+    {
+      "id": "V9c8Ekjm0D4",
+      "title": "The Roles of A Perfect Father Part 2 | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 51.1,
+      "embeddable": true,
+      "older": true,
+      "published": "2019-09-25",
+      "note": ""
+    },
+    {
+      "id": "D7hoEwy7Vco",
+      "title": "The Roles of A Perfect Father Part 1 | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 53.15,
+      "embeddable": true,
+      "older": true,
+      "published": "2019-09-04",
       "note": ""
     }
   ]
