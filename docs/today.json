@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-04",
-  "weekday": "friday",
-  "theme": "Men's Conference and Fatherhood",
+  "date": "2026-12-05",
+  "weekday": "saturday",
+  "theme": "Music, Guitar and Voice Training",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Write one sentence about the man and father you're becoming, and one action toward it this week.",
+  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,23 @@
   ],
   "videos": [
     {
-      "id": "0xPyyoA4QIs",
-      "title": "The Generational Power of Fathers | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 76.45,
+      "id": "t2szuCZN4is",
+      "title": "The Radiohead Method - Beautiful Guitar Chords WITHOUT EFFECTS",
+      "channel": "Andy Guitar",
+      "minutes": 7.43,
       "embeddable": true,
-      "older": true,
-      "published": "2019-10-06",
+      "older": false,
+      "published": "2026-11-25",
       "note": ""
     },
     {
-      "id": "XRXcN6UDX_A",
-      "title": "Discovering The Principles of Effective Fathering | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 67.05,
+      "id": "IMnsGVFyFX0",
+      "title": "Nick Drake – Pink Moon Guitar Lesson | Original Tuning + Easy Version",
+      "channel": "Andy Guitar",
+      "minutes": 11.18,
       "embeddable": true,
-      "older": true,
-      "published": "2019-10-02",
-      "note": ""
-    },
-    {
-      "id": "a7N4theSZ6k",
-      "title": "The Responsibilities of A Perfect Father | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 41.72,
-      "embeddable": true,
-      "older": true,
-      "published": "2019-09-29",
-      "note": ""
-    },
-    {
-      "id": "V9c8Ekjm0D4",
-      "title": "The Roles of A Perfect Father Part 2 | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 51.1,
-      "embeddable": true,
-      "older": true,
-      "published": "2019-09-25",
-      "note": ""
-    },
-    {
-      "id": "D7hoEwy7Vco",
-      "title": "The Roles of A Perfect Father Part 1 | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 53.15,
-      "embeddable": true,
-      "older": true,
-      "published": "2019-09-04",
+      "older": false,
+      "published": "2026-11-22",
       "note": ""
     }
   ]
