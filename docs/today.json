@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-05",
-  "weekday": "saturday",
-  "theme": "Music, Guitar and Voice Training",
-  "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
+  "date": "2026-12-06",
+  "weekday": "sunday",
+  "theme": "Sermons",
+  "prompt": "What's one thing from this message you'll act on this week?",
+  "task": "Write down the key line or scripture from today's message and one way you'll live it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,23 +44,53 @@
   ],
   "videos": [
     {
-      "id": "t2szuCZN4is",
-      "title": "The Radiohead Method - Beautiful Guitar Chords WITHOUT EFFECTS",
-      "channel": "Andy Guitar",
-      "minutes": 7.43,
+      "id": "3Cwz59mSgCE",
+      "title": "IMPACT 2026 || DAY 4 EVENING SESSION || ACCRA-GHANA || APOSTLE JOSHUA SELMAN",
+      "channel": "Koinonia Global",
+      "minutes": 113.02,
       "embeddable": true,
       "older": false,
-      "published": "2026-11-25",
+      "published": "2026-12-03",
       "note": ""
     },
     {
-      "id": "IMnsGVFyFX0",
-      "title": "Nick Drake – Pink Moon Guitar Lesson | Original Tuning + Easy Version",
-      "channel": "Andy Guitar",
-      "minutes": 11.18,
+      "id": "LXYGkoKhjg0",
+      "title": "REBOOT CAMP 2026: TREMBLE | DAY 1 - EVENING SESSION | CELEBRATION CHURCH INT'L",
+      "channel": "Celebration Church TV",
+      "minutes": 211.25,
       "embeddable": true,
       "older": false,
-      "published": "2026-11-22",
+      "published": "2026-12-03",
+      "note": ""
+    },
+    {
+      "id": "2b9xib_e5Pc",
+      "title": "HOLYGHOST EXPERIENCE || 30TH NOVEMBER 2026",
+      "channel": "Femi Lazarus",
+      "minutes": 193.47,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-30",
+      "note": ""
+    },
+    {
+      "id": "OdZVhjvzkT0",
+      "title": "Arise And Shine: From Meditation To Manifestation",
+      "channel": "Pastor Poju Oyemade",
+      "minutes": 65.32,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-24",
+      "note": ""
+    },
+    {
+      "id": "31JVpQCnAEo",
+      "title": "NOVEMBER 2026 MIRACLE SERVICE WITH APOSTLE JOSHUA SELMAN ||29||11||26||",
+      "channel": "Koinonia Global",
+      "minutes": 328.75,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-29",
       "note": ""
     }
   ]
