@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-06",
-  "weekday": "sunday",
-  "theme": "Sermons",
-  "prompt": "What's one thing from this message you'll act on this week?",
-  "task": "Write down the key line or scripture from today's message and one way you'll live it this week.",
+  "date": "2026-12-07",
+  "weekday": "monday",
+  "theme": "Public Speaking and Communication",
+  "prompt": "Before you close this: write down one idea you'll use this week.",
+  "task": "Record a 60-second voice note explaining one idea from today's video.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "3Cwz59mSgCE",
-      "title": "IMPACT 2026 || DAY 4 EVENING SESSION || ACCRA-GHANA || APOSTLE JOSHUA SELMAN",
-      "channel": "Koinonia Global",
-      "minutes": 113.02,
+      "id": "pTdvsfIMGes",
+      "title": "How People Are Using AI to Grieve, Love and Connect | Jennifer Cearns | TED",
+      "channel": "TED",
+      "minutes": 14.03,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-10",
+      "note": ""
+    },
+    {
+      "id": "QkEfOOxFOZA",
+      "title": "WISER 2021 Day 17 with Joyce Daniels!!!!",
+      "channel": "Joyce Daniels",
+      "minutes": 68.5,
+      "embeddable": true,
+      "older": true,
+      "published": "2021-12-17",
+      "note": ""
+    },
+    {
+      "id": "x6PPlPfKdyU",
+      "title": "Silence Is Something | PJ Way | TEDxASU",
+      "channel": "TEDx Talks",
+      "minutes": 6.92,
       "embeddable": true,
       "older": false,
       "published": "2026-12-03",
       "note": ""
     },
     {
-      "id": "LXYGkoKhjg0",
-      "title": "REBOOT CAMP 2026: TREMBLE | DAY 1 - EVENING SESSION | CELEBRATION CHURCH INT'L",
-      "channel": "Celebration Church TV",
-      "minutes": 211.25,
+      "id": "ZHAZIJJmbm8",
+      "title": "Day 4 WISER 2021!!!",
+      "channel": "Joyce Daniels",
+      "minutes": 70.1,
       "embeddable": true,
-      "older": false,
-      "published": "2026-12-03",
+      "older": true,
+      "published": "2021-12-04",
       "note": ""
     },
     {
-      "id": "2b9xib_e5Pc",
-      "title": "HOLYGHOST EXPERIENCE || 30TH NOVEMBER 2026",
-      "channel": "Femi Lazarus",
-      "minutes": 193.47,
+      "id": "nL93JuuNEuI",
+      "title": "Science for Everyone in the Genomic Era: Truth and Challenge | Mircea Iliescu | TEDxUSVT",
+      "channel": "TEDx Talks",
+      "minutes": 16.38,
       "embeddable": true,
       "older": false,
-      "published": "2026-11-30",
-      "note": ""
-    },
-    {
-      "id": "OdZVhjvzkT0",
-      "title": "Arise And Shine: From Meditation To Manifestation",
-      "channel": "Pastor Poju Oyemade",
-      "minutes": 65.32,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-11-24",
-      "note": ""
-    },
-    {
-      "id": "31JVpQCnAEo",
-      "title": "NOVEMBER 2026 MIRACLE SERVICE WITH APOSTLE JOSHUA SELMAN ||29||11||26||",
-      "channel": "Koinonia Global",
-      "minutes": 328.75,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-11-29",
+      "published": "2026-12-01",
       "note": ""
     }
   ]
