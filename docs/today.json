@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-07",
-  "weekday": "monday",
-  "theme": "Public Speaking and Communication",
+  "date": "2026-12-08",
+  "weekday": "tuesday",
+  "theme": "Mentorship and Leadership",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Record a 60-second voice note explaining one idea from today's video.",
+  "task": "Write down one leadership habit from today and practise it once before bed.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "pTdvsfIMGes",
-      "title": "How People Are Using AI to Grieve, Love and Connect | Jennifer Cearns | TED",
-      "channel": "TED",
-      "minutes": 14.03,
+      "id": "ZiKvWWo0drk",
+      "title": "The Differences Between Players and Pretenders (Part 2) (Maxwell Leadership Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 38.38,
       "embeddable": true,
       "older": false,
-      "published": "2026-11-10",
+      "published": "2026-12-02",
       "note": ""
     },
     {
-      "id": "QkEfOOxFOZA",
-      "title": "WISER 2021 Day 17 with Joyce Daniels!!!!",
-      "channel": "Joyce Daniels",
-      "minutes": 68.5,
+      "id": "0sZjT6GpcNU",
+      "title": "THE CONNECTION BETWEEN INFLUENCE, CHARACTER & WEALTH",
+      "channel": "Femi Lazarus",
+      "minutes": 69.3,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-04",
+      "note": ""
+    },
+    {
+      "id": "PhRhhnw1tLs",
+      "title": "How To Become An Influence | Dr. Myles Munroe | MunroeGlobal.com",
+      "channel": "Munroe Global",
+      "minutes": 108.35,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-01",
+      "note": ""
+    },
+    {
+      "id": "EDi4vRIllnE",
+      "title": "THE CULTURE SHIFT LEADERS MISS - You don't fix culture with memos",
+      "channel": "Sam Adeyemi",
+      "minutes": 76.22,
       "embeddable": true,
       "older": true,
-      "published": "2021-12-17",
+      "published": "2026-06-01",
       "note": ""
     },
     {
-      "id": "x6PPlPfKdyU",
-      "title": "Silence Is Something | PJ Way | TEDxASU",
-      "channel": "TEDx Talks",
-      "minutes": 6.92,
+      "id": "HnDGUDcIXls",
+      "title": "The Differences Between Players and Pretenders (Part 1) (Maxwell Leadership Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 38.3,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-03",
-      "note": ""
-    },
-    {
-      "id": "ZHAZIJJmbm8",
-      "title": "Day 4 WISER 2021!!!",
-      "channel": "Joyce Daniels",
-      "minutes": 70.1,
-      "embeddable": true,
-      "older": true,
-      "published": "2021-12-04",
-      "note": ""
-    },
-    {
-      "id": "nL93JuuNEuI",
-      "title": "Science for Everyone in the Genomic Era: Truth and Challenge | Mircea Iliescu | TEDxUSVT",
-      "channel": "TEDx Talks",
-      "minutes": 16.38,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-01",
+      "published": "2026-11-25",
       "note": ""
     }
   ]
