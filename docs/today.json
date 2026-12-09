@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-08",
-  "weekday": "tuesday",
-  "theme": "Mentorship and Leadership",
+  "date": "2026-12-09",
+  "weekday": "wednesday",
+  "theme": "Relationship, Communication and Marriage",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Write down one leadership habit from today and practise it once before bed.",
+  "task": "Send one intentional message of appreciation to someone you care about.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "ZiKvWWo0drk",
-      "title": "The Differences Between Players and Pretenders (Part 2) (Maxwell Leadership Podcast)",
-      "channel": "Maxwell Leadership",
-      "minutes": 38.38,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-02",
-      "note": ""
-    },
-    {
-      "id": "0sZjT6GpcNU",
-      "title": "THE CONNECTION BETWEEN INFLUENCE, CHARACTER & WEALTH",
-      "channel": "Femi Lazarus",
-      "minutes": 69.3,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-11-04",
-      "note": ""
-    },
-    {
-      "id": "PhRhhnw1tLs",
-      "title": "How To Become An Influence | Dr. Myles Munroe | MunroeGlobal.com",
-      "channel": "Munroe Global",
-      "minutes": 108.35,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-11-01",
-      "note": ""
-    },
-    {
-      "id": "EDi4vRIllnE",
-      "title": "THE CULTURE SHIFT LEADERS MISS - You don't fix culture with memos",
-      "channel": "Sam Adeyemi",
-      "minutes": 76.22,
+      "id": "3JHAHvJgygA",
+      "title": "Difficult Parents, Heartbreak & Grief, Her Love Story, & MORE! Pst. Mildred 🥺💛",
+      "channel": "Ezinne Zara",
+      "minutes": 71.35,
       "embeddable": true,
       "older": true,
-      "published": "2026-06-01",
+      "published": "2026-02-13",
       "note": ""
     },
     {
-      "id": "HnDGUDcIXls",
-      "title": "The Differences Between Players and Pretenders (Part 1) (Maxwell Leadership Podcast)",
-      "channel": "Maxwell Leadership",
-      "minutes": 38.3,
+      "id": "8Cg6qqz_EPU",
+      "title": "They Too Shall Be Saved - Rorisang Thandekiso",
+      "channel": "Pastor Dolapo Lawal",
+      "minutes": 62.95,
       "embeddable": true,
-      "older": false,
-      "published": "2026-11-25",
+      "older": true,
+      "published": "2026-06-30",
+      "note": ""
+    },
+    {
+      "id": "RcvSeCAZQeQ",
+      "title": "WHAT HAPPY COUPLES DO DIFFERENTLY",
+      "channel": "Femi Lazarus",
+      "minutes": 63.63,
+      "embeddable": true,
+      "older": true,
+      "published": "2026-06-20",
+      "note": ""
+    },
+    {
+      "id": "3YI6zUajiR8",
+      "title": "How To Discover and Release Your Gift To Impact The World | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 77.05,
+      "embeddable": true,
+      "older": true,
+      "published": "2022-08-14",
+      "note": ""
+    },
+    {
+      "id": "aBkCGY60ho4",
+      "title": "Fame, Fatherhood, His Love Story, The Wilderness & MORE! Pst. Dolapo Lawal",
+      "channel": "Ezinne Zara",
+      "minutes": 55.5,
+      "embeddable": true,
+      "older": true,
+      "published": "2026-01-30",
       "note": ""
     }
   ]
