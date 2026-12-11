@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-10",
-  "weekday": "thursday",
-  "theme": "Finance, Money and Business",
+  "date": "2026-12-11",
+  "weekday": "friday",
+  "theme": "Men's Conference and Fatherhood",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Spend 10 minutes on your money: check a balance, a budget line or one subscription.",
+  "task": "Write one sentence about the man and father you're becoming, and one action toward it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,43 @@
   ],
   "videos": [
     {
-      "id": "ytAW1_g2IfI",
-      "title": "Laziest Ways to Make Money with AI (For Beginners)",
-      "channel": "Mark Tilbury",
-      "minutes": 25.37,
+      "id": "NlRZzVQIHi4",
+      "title": "How Fathers Earn Honor | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 42.15,
       "embeddable": true,
       "older": true,
-      "published": "2026-07-25",
+      "published": "2019-09-01",
       "note": ""
     },
     {
-      "id": "gM_DDTglqvs",
-      "title": "Overlooked Sectors to Watch Ahead of 2027 | Adesina Intelligence",
-      "channel": "Adesina",
-      "minutes": 48.37,
+      "id": "ckiKz-5n7Js",
+      "title": "The Role of Fatherhood In Family & Community Building | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 55.35,
       "embeddable": true,
-      "older": false,
-      "published": "2026-11-27",
+      "older": true,
+      "published": "2019-08-28",
       "note": ""
     },
     {
-      "id": "kg8EKQd0NWQ",
-      "title": "How to Use Trading 212 in 2027 (Full Investing Guide)",
-      "channel": "Mark Tilbury",
-      "minutes": 26.28,
+      "id": "C00_f0ISFCo",
+      "title": "The Purpose and Power of Fathers | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 67.9,
       "embeddable": true,
       "older": true,
-      "published": "2026-07-18",
+      "published": "2019-08-25",
       "note": ""
     },
     {
-      "id": "8rxbO0ogtk0",
-      "title": "Once You Get Money, Upgrade These 10 Things ASAP",
-      "channel": "Mark Tilbury",
-      "minutes": 16.78,
+      "id": "5JG0S9jTp78",
+      "title": "The Purpose and Priority of Singleness | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 68.23,
       "embeddable": true,
       "older": true,
-      "published": "2026-07-01",
-      "note": ""
-    },
-    {
-      "id": "rhuYy9LP72M",
-      "title": "I Tried Shopify Dropshipping For 7 Days (Realistic Results)",
-      "channel": "Mark Tilbury",
-      "minutes": 28.48,
-      "embeddable": true,
-      "older": true,
-      "published": "2026-05-04",
+      "published": "2017-06-20",
       "note": ""
     }
   ]
