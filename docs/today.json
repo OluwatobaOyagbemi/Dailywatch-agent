@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-09",
-  "weekday": "wednesday",
-  "theme": "Relationship, Communication and Marriage",
+  "date": "2026-12-10",
+  "weekday": "thursday",
+  "theme": "Finance, Money and Business",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Send one intentional message of appreciation to someone you care about.",
+  "task": "Spend 10 minutes on your money: check a balance, a budget line or one subscription.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "3JHAHvJgygA",
-      "title": "Difficult Parents, Heartbreak & Grief, Her Love Story, & MORE! Pst. Mildred 🥺💛",
-      "channel": "Ezinne Zara",
-      "minutes": 71.35,
+      "id": "ytAW1_g2IfI",
+      "title": "Laziest Ways to Make Money with AI (For Beginners)",
+      "channel": "Mark Tilbury",
+      "minutes": 25.37,
       "embeddable": true,
       "older": true,
-      "published": "2026-02-13",
+      "published": "2026-07-25",
       "note": ""
     },
     {
-      "id": "8Cg6qqz_EPU",
-      "title": "They Too Shall Be Saved - Rorisang Thandekiso",
-      "channel": "Pastor Dolapo Lawal",
-      "minutes": 62.95,
+      "id": "gM_DDTglqvs",
+      "title": "Overlooked Sectors to Watch Ahead of 2027 | Adesina Intelligence",
+      "channel": "Adesina",
+      "minutes": 48.37,
       "embeddable": true,
-      "older": true,
-      "published": "2026-06-30",
+      "older": false,
+      "published": "2026-11-27",
       "note": ""
     },
     {
-      "id": "RcvSeCAZQeQ",
-      "title": "WHAT HAPPY COUPLES DO DIFFERENTLY",
-      "channel": "Femi Lazarus",
-      "minutes": 63.63,
+      "id": "kg8EKQd0NWQ",
+      "title": "How to Use Trading 212 in 2027 (Full Investing Guide)",
+      "channel": "Mark Tilbury",
+      "minutes": 26.28,
       "embeddable": true,
       "older": true,
-      "published": "2026-06-20",
+      "published": "2026-07-18",
       "note": ""
     },
     {
-      "id": "3YI6zUajiR8",
-      "title": "How To Discover and Release Your Gift To Impact The World | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 77.05,
+      "id": "8rxbO0ogtk0",
+      "title": "Once You Get Money, Upgrade These 10 Things ASAP",
+      "channel": "Mark Tilbury",
+      "minutes": 16.78,
       "embeddable": true,
       "older": true,
-      "published": "2022-08-14",
+      "published": "2026-07-01",
       "note": ""
     },
     {
-      "id": "aBkCGY60ho4",
-      "title": "Fame, Fatherhood, His Love Story, The Wilderness & MORE! Pst. Dolapo Lawal",
-      "channel": "Ezinne Zara",
-      "minutes": 55.5,
+      "id": "rhuYy9LP72M",
+      "title": "I Tried Shopify Dropshipping For 7 Days (Realistic Results)",
+      "channel": "Mark Tilbury",
+      "minutes": 28.48,
       "embeddable": true,
       "older": true,
-      "published": "2026-01-30",
+      "published": "2026-05-04",
       "note": ""
     }
   ]
