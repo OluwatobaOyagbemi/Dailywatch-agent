@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-12",
-  "weekday": "saturday",
-  "theme": "Music, Guitar and Voice Training",
-  "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
+  "date": "2026-12-13",
+  "weekday": "sunday",
+  "theme": "Sermons",
+  "prompt": "What's one thing from this message you'll act on this week?",
+  "task": "Write down the key line or scripture from today's message and one way you'll live it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,13 +44,53 @@
   ],
   "videos": [
     {
-      "id": "oqQnTFIQfoc",
-      "title": "The Trooper – Iron Maiden Guitar Lesson | Riffs, Gallop & Solo",
-      "channel": "Andy Guitar",
-      "minutes": 24.25,
+      "id": "r6GuMgbVcW0",
+      "title": "PRAYER SESSION - THE DYNAMICS OF LIBERTY (HOW TRUTH DELIVERS LIBERTY) WITH APOSTLE JOSHUA SELMAN",
+      "channel": "Koinonia Global",
+      "minutes": 30.17,
       "embeddable": true,
-      "older": true,
-      "published": "2026-09-17",
+      "older": false,
+      "published": "2026-12-07",
+      "note": ""
+    },
+    {
+      "id": "mWTWMjgLbQI",
+      "title": "REBOOT CAMP 2026: TREMBLE | GRAND FINALE | CELEBRATION CHURCH INT'L",
+      "channel": "Celebration Church TV",
+      "minutes": 707.43,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-06",
+      "note": ""
+    },
+    {
+      "id": "ZESZ9ifxLCI",
+      "title": "PROPHETIC PRAYER CONTACT || 26TH NOVEMBER 2026",
+      "channel": "Femi Lazarus",
+      "minutes": 61.8,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-26",
+      "note": ""
+    },
+    {
+      "id": "AjGSG-dwsOE",
+      "title": "More Than Conquerors. Pt 2",
+      "channel": "Pastor Poju Oyemade",
+      "minutes": 91.23,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-01",
+      "note": ""
+    },
+    {
+      "id": "Ai-ASZrcg7A",
+      "title": "THE DYNAMICS OF LIBERTY (HOW TRUTH DELIVERS LIBERTY) WITH APOSTLE JOSHUA SELMAN || 06||12||2026||",
+      "channel": "Koinonia Global",
+      "minutes": 301.08,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-06",
       "note": ""
     }
   ]
