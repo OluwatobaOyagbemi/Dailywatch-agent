@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-11",
-  "weekday": "friday",
-  "theme": "Men's Conference and Fatherhood",
+  "date": "2026-12-12",
+  "weekday": "saturday",
+  "theme": "Music, Guitar and Voice Training",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Write one sentence about the man and father you're becoming, and one action toward it this week.",
+  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,43 +44,13 @@
   ],
   "videos": [
     {
-      "id": "NlRZzVQIHi4",
-      "title": "How Fathers Earn Honor | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 42.15,
+      "id": "oqQnTFIQfoc",
+      "title": "The Trooper – Iron Maiden Guitar Lesson | Riffs, Gallop & Solo",
+      "channel": "Andy Guitar",
+      "minutes": 24.25,
       "embeddable": true,
       "older": true,
-      "published": "2019-09-01",
-      "note": ""
-    },
-    {
-      "id": "ckiKz-5n7Js",
-      "title": "The Role of Fatherhood In Family & Community Building | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 55.35,
-      "embeddable": true,
-      "older": true,
-      "published": "2019-08-28",
-      "note": ""
-    },
-    {
-      "id": "C00_f0ISFCo",
-      "title": "The Purpose and Power of Fathers | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 67.9,
-      "embeddable": true,
-      "older": true,
-      "published": "2019-08-25",
-      "note": ""
-    },
-    {
-      "id": "5JG0S9jTp78",
-      "title": "The Purpose and Priority of Singleness | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 68.23,
-      "embeddable": true,
-      "older": true,
-      "published": "2017-06-20",
+      "published": "2026-09-17",
       "note": ""
     }
   ]
