@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-13",
-  "weekday": "sunday",
-  "theme": "Sermons",
-  "prompt": "What's one thing from this message you'll act on this week?",
-  "task": "Write down the key line or scripture from today's message and one way you'll live it this week.",
+  "date": "2026-12-14",
+  "weekday": "monday",
+  "theme": "Public Speaking and Communication",
+  "prompt": "Before you close this: write down one idea you'll use this week.",
+  "task": "Record a 60-second voice note explaining one idea from today's video.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "r6GuMgbVcW0",
-      "title": "PRAYER SESSION - THE DYNAMICS OF LIBERTY (HOW TRUTH DELIVERS LIBERTY) WITH APOSTLE JOSHUA SELMAN",
-      "channel": "Koinonia Global",
-      "minutes": 30.17,
+      "id": "qzcpdqdxeKo",
+      "title": "The Skilled Workers That the Economy Is Overlooking | Tonya Hicks | TED",
+      "channel": "TED",
+      "minutes": 6.92,
       "embeddable": true,
       "older": false,
       "published": "2026-12-07",
       "note": ""
     },
     {
-      "id": "mWTWMjgLbQI",
-      "title": "REBOOT CAMP 2026: TREMBLE | GRAND FINALE | CELEBRATION CHURCH INT'L",
-      "channel": "Celebration Church TV",
-      "minutes": 707.43,
+      "id": "CFRZbjSahs4",
+      "title": "Stop the Shaking! 6 Powerful Ways to Overcome Public Speaking Anxiety",
+      "channel": "Joyce Daniels",
+      "minutes": 6.83,
       "embeddable": true,
-      "older": false,
-      "published": "2026-12-06",
+      "older": true,
+      "published": "2025-10-15",
       "note": ""
     },
     {
-      "id": "ZESZ9ifxLCI",
-      "title": "PROPHETIC PRAYER CONTACT || 26TH NOVEMBER 2026",
-      "channel": "Femi Lazarus",
-      "minutes": 61.8,
+      "id": "1SGaCR_ESNA",
+      "title": "The Art of Noticing | Rahul Raj Tiwari | TEDxVedic International School Sambalpur",
+      "channel": "TEDx Talks",
+      "minutes": 15.63,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-11",
+      "note": ""
+    },
+    {
+      "id": "1YlG1FeOqoQ",
+      "title": "How to Make Friends (and Keep Them) | Sheridan Voysey | TED",
+      "channel": "TED",
+      "minutes": 13.0,
       "embeddable": true,
       "older": false,
       "published": "2026-11-26",
       "note": ""
     },
     {
-      "id": "AjGSG-dwsOE",
-      "title": "More Than Conquerors. Pt 2",
-      "channel": "Pastor Poju Oyemade",
-      "minutes": 91.23,
+      "id": "syS-sRaWwoo",
+      "title": "How To Plan Your Speech For Every Occasion.",
+      "channel": "Joyce Daniels",
+      "minutes": 18.95,
       "embeddable": true,
-      "older": false,
-      "published": "2026-12-01",
-      "note": ""
-    },
-    {
-      "id": "Ai-ASZrcg7A",
-      "title": "THE DYNAMICS OF LIBERTY (HOW TRUTH DELIVERS LIBERTY) WITH APOSTLE JOSHUA SELMAN || 06||12||2026||",
-      "channel": "Koinonia Global",
-      "minutes": 301.08,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-06",
+      "older": true,
+      "published": "2020-04-10",
       "note": ""
     }
   ]
