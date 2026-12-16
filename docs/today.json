@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-14",
-  "weekday": "monday",
-  "theme": "Public Speaking and Communication",
+  "date": "2026-12-15",
+  "weekday": "tuesday",
+  "theme": "Mentorship and Leadership",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Record a 60-second voice note explaining one idea from today's video.",
+  "task": "Write down one leadership habit from today and practise it once before bed.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "qzcpdqdxeKo",
-      "title": "The Skilled Workers That the Economy Is Overlooking | Tonya Hicks | TED",
-      "channel": "TED",
-      "minutes": 6.92,
+      "id": "HaXCBjQxMGo",
+      "title": "Are You Prepared to Be Wrong? (Maxwell Leadership Executive Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 27.27,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-07",
+      "published": "2026-12-10",
       "note": ""
     },
     {
-      "id": "CFRZbjSahs4",
-      "title": "Stop the Shaking! 6 Powerful Ways to Overcome Public Speaking Anxiety",
-      "channel": "Joyce Daniels",
-      "minutes": 6.83,
+      "id": "4MPaf1p-AKQ",
+      "title": "BUILD THIS MINDSET, WIN ANYWHERE GLOBALLY",
+      "channel": "Femi Lazarus",
+      "minutes": 67.3,
       "embeddable": true,
       "older": true,
-      "published": "2025-10-15",
+      "published": "2026-04-29",
       "note": ""
     },
     {
-      "id": "1SGaCR_ESNA",
-      "title": "The Art of Noticing | Rahul Raj Tiwari | TEDxVedic International School Sambalpur",
-      "channel": "TEDx Talks",
-      "minutes": 15.63,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-11",
-      "note": ""
-    },
-    {
-      "id": "1YlG1FeOqoQ",
-      "title": "How to Make Friends (and Keep Them) | Sheridan Voysey | TED",
-      "channel": "TED",
-      "minutes": 13.0,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-11-26",
-      "note": ""
-    },
-    {
-      "id": "syS-sRaWwoo",
-      "title": "How To Plan Your Speech For Every Occasion.",
-      "channel": "Joyce Daniels",
-      "minutes": 18.95,
+      "id": "YN9BL--Eh-g",
+      "title": "Keys To Living Above The Storm | Dr. Myles Munroe | MunroeGlobal.com",
+      "channel": "Munroe Global",
+      "minutes": 46.23,
       "embeddable": true,
       "older": true,
-      "published": "2020-04-10",
+      "published": "2026-08-04",
+      "note": ""
+    },
+    {
+      "id": "w2UWvEG99ew",
+      "title": "THE S.H.I.F.T.S - ROAD TO TRANSFORMATIONAL LEADERSHIP.",
+      "channel": "Sam Adeyemi",
+      "minutes": 59.13,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-01",
+      "note": ""
+    },
+    {
+      "id": "UW87NHNaBjc",
+      "title": "What Stands Between You and Accomplishing Your Dreams (Maxwell Leadership Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 32.72,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-09",
       "note": ""
     }
   ]
