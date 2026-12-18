@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-17",
-  "weekday": "thursday",
-  "theme": "Finance, Money and Business",
+  "date": "2026-12-18",
+  "weekday": "friday",
+  "theme": "Men's Conference and Fatherhood",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Spend 10 minutes on your money: check a balance, a budget line or one subscription.",
+  "task": "Write one sentence about the man and father you're becoming, and one action toward it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,13 @@
   ],
   "videos": [
     {
-      "id": "8XAN_LmliG0",
-      "title": "The EASIEST Ways to Make Money With AI in 2027",
-      "channel": "Mark Tilbury",
-      "minutes": 24.12,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-12",
-      "note": ""
-    },
-    {
-      "id": "kWOZt_2mBz4",
-      "title": "Don't Start a Business Without Knowing This | Adesina Intelligence",
-      "channel": "Adesina",
-      "minutes": 52.78,
+      "id": "f7BIIqUuL6Y",
+      "title": "How To Plan Your Life For Success & Handle Change P1: Dr. Myles Munroe's Strategy | MunroeGlobal.com",
+      "channel": "Munroe Global",
+      "minutes": 48.65,
       "embeddable": true,
       "older": true,
-      "published": "2026-09-11",
-      "note": ""
-    },
-    {
-      "id": "xf7HGpA67YA",
-      "title": "My Personal Investment Commandments | Adesina Intelligence",
-      "channel": "Adesina",
-      "minutes": 67.97,
-      "embeddable": true,
-      "older": true,
-      "published": "2026-07-31",
-      "note": ""
-    },
-    {
-      "id": "ZACwcoKnjfc",
-      "title": "The Investors Approach to Geopolitical Risks | Adesina Intelligence",
-      "channel": "Adesina",
-      "minutes": 62.37,
-      "embeddable": true,
-      "older": true,
-      "published": "2026-06-12",
-      "note": ""
-    },
-    {
-      "id": "_XAzgriF2Qk",
-      "title": "Opportunities in Emerging Sectors Across Africa | Adesina Intelligence",
-      "channel": "Adesina",
-      "minutes": 105.67,
-      "embeddable": true,
-      "older": true,
-      "published": "2026-05-08",
+      "published": "2017-06-19",
       "note": ""
     }
   ]
