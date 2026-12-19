@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-18",
-  "weekday": "friday",
-  "theme": "Men's Conference and Fatherhood",
+  "date": "2026-12-19",
+  "weekday": "saturday",
+  "theme": "Music, Guitar and Voice Training",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Write one sentence about the man and father you're becoming, and one action toward it this week.",
+  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,13 +44,13 @@
   ],
   "videos": [
     {
-      "id": "f7BIIqUuL6Y",
-      "title": "How To Plan Your Life For Success & Handle Change P1: Dr. Myles Munroe's Strategy | MunroeGlobal.com",
-      "channel": "Munroe Global",
-      "minutes": 48.65,
+      "id": "QVPtX1QrAos",
+      "title": "How to Play The Boys of Summer on Guitar",
+      "channel": "Andy Guitar",
+      "minutes": 5.02,
       "embeddable": true,
       "older": true,
-      "published": "2017-06-19",
+      "published": "2026-11-08",
       "note": ""
     }
   ]
