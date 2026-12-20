@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-19",
-  "weekday": "saturday",
-  "theme": "Music, Guitar and Voice Training",
-  "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
+  "date": "2026-12-20",
+  "weekday": "sunday",
+  "theme": "Sermons",
+  "prompt": "What's one thing from this message you'll act on this week?",
+  "task": "Write down the key line or scripture from today's message and one way you'll live it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,13 +44,53 @@
   ],
   "videos": [
     {
-      "id": "QVPtX1QrAos",
-      "title": "How to Play The Boys of Summer on Guitar",
-      "channel": "Andy Guitar",
-      "minutes": 5.02,
+      "id": "5zpAPQ3ChMc",
+      "title": "SERMON RE-BROADCAST - CAPACITY AND STATURE (THE MYSTERY OF STATURE & DOMINION) APOSTLE JOSHUA SELMAN",
+      "channel": "Koinonia Global",
+      "minutes": 190.55,
       "embeddable": true,
-      "older": true,
-      "published": "2026-11-08",
+      "older": false,
+      "published": "2026-12-20",
+      "note": ""
+    },
+    {
+      "id": "bK1Pu0spYhk",
+      "title": "GREATMAN TAKIT LIVE AT REBOOT CAMP 2026 | DAY 3 GRAND FINALE",
+      "channel": "Celebration Church TV",
+      "minutes": 19.8,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-06",
+      "note": ""
+    },
+    {
+      "id": "zsTqSYIW9W4",
+      "title": "PROPHETIC PRAYER CONTACT || 23RD NOVEMBER 2026",
+      "channel": "Femi Lazarus",
+      "minutes": 60.13,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-23",
+      "note": ""
+    },
+    {
+      "id": "9BvdmW1ww7A",
+      "title": "More Than Conquerors. Pt 1",
+      "channel": "Pastor Poju Oyemade",
+      "minutes": 96.48,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-01",
+      "note": ""
+    },
+    {
+      "id": "e8KU8_4LOss",
+      "title": "CAN GOD TRUST YOU? (UNVEILING THE LIMITLESS POWER OF TRUST) WITH APOSTLE JOSHUA SELMAN 13||12||2026",
+      "channel": "Koinonia Global",
+      "minutes": 351.85,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-13",
       "note": ""
     }
   ]
