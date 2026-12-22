@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-21",
-  "weekday": "monday",
-  "theme": "Public Speaking and Communication",
+  "date": "2026-12-22",
+  "weekday": "tuesday",
+  "theme": "Mentorship and Leadership",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Record a 60-second voice note explaining one idea from today's video.",
+  "task": "Write down one leadership habit from today and practise it once before bed.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "2zplQdnphJE",
-      "title": "Ethereum’s Cofounder on the Future of Crypto and AI | Vitalik Buterin | TED",
-      "channel": "TED",
-      "minutes": 14.75,
+      "id": "fHclSaG_W6o",
+      "title": "Top Skill 2027: Why Adaptability Matters More Than Talent (Maxwell Leadership Executive Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 23.23,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-13",
+      "published": "2026-12-17",
       "note": ""
     },
     {
-      "id": "03olpFk5tH0",
-      "title": "Watch This to Become a Master Storyteller in 2027 (Full Speech)",
-      "channel": "Philipp Humm",
-      "minutes": 25.72,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-15",
-      "note": ""
-    },
-    {
-      "id": "b6LDJ1v8bd0",
-      "title": "Captivate Your Audience with Powerful Openings. #PublicSpeaking",
-      "channel": "Joyce Daniels",
-      "minutes": 8.43,
+      "id": "kl1kwrAdV3Q",
+      "title": "IT TAKES 5 MINUTES TO KNOW A MAN THAT WILL SUCCEED",
+      "channel": "Femi Lazarus",
+      "minutes": 91.08,
       "embeddable": true,
       "older": true,
-      "published": "2020-04-03",
+      "published": "2026-04-11",
       "note": ""
     },
     {
-      "id": "BeLrGBCRRGk",
-      "title": "What Story Will You Tell? | Javon Wing | TEDxBillings",
-      "channel": "TEDx Talks",
-      "minutes": 14.13,
+      "id": "EP2RZtsuGew",
+      "title": "How To Identify and Refine Your Gift - Charisa Munroe-Wilborn",
+      "channel": "Munroe Global",
+      "minutes": 63.98,
       "embeddable": true,
-      "older": false,
-      "published": "2026-12-18",
+      "older": true,
+      "published": "2025-06-25",
       "note": ""
     },
     {
-      "id": "AwqbYqltMbI",
-      "title": "AI Broke Cybersecurity — Can It Fix It? | Mikko Hypponen | TED",
-      "channel": "TED",
-      "minutes": 12.58,
+      "id": "oblHaaySH6A",
+      "title": "THIS IS WHY LEADERS FAIL - THIS TRUTH WILLSHOCK YOU",
+      "channel": "Sam Adeyemi",
+      "minutes": 81.73,
+      "embeddable": true,
+      "older": true,
+      "published": "2025-11-18",
+      "note": ""
+    },
+    {
+      "id": "-SQFX04dgYw",
+      "title": "The Leadership Blend (Part 1) (Maxwell Leadership Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 53.57,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-13",
+      "published": "2026-12-16",
       "note": ""
     }
   ]
