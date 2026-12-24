@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-23",
-  "weekday": "wednesday",
-  "theme": "Relationship, Communication and Marriage",
+  "date": "2026-12-24",
+  "weekday": "thursday",
+  "theme": "Finance, Money and Business",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Send one intentional message of appreciation to someone you care about.",
+  "task": "Spend 10 minutes on your money: check a balance, a budget line or one subscription.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,23 @@
   ],
   "videos": [
     {
-      "id": "IgcQg2f3Kh4",
-      "title": "if you’re feeling lonely & craving love, God wants you to hear this 💓",
-      "channel": "Ezinne Zara",
-      "minutes": 18.18,
-      "embeddable": false,
-      "older": true,
-      "published": "2024-11-15",
-      "note": ""
-    },
-    {
-      "id": "YO01WIqIEbU",
-      "title": "Am I Selfish? - Pst. Dolapo Lawal",
-      "channel": "Pastor Dolapo Lawal",
-      "minutes": 67.08,
+      "id": "HtDe992sD78",
+      "title": "We Need to Talk",
+      "channel": "Mark Tilbury",
+      "minutes": 9.82,
       "embeddable": true,
-      "older": true,
-      "published": "2026-05-11",
+      "older": false,
+      "published": "2026-12-22",
       "note": ""
     },
     {
-      "id": "O6guBwtT82s",
-      "title": "Foundational Principles For Male and Female Relationships | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 89.38,
+      "id": "BoBxeFrsSyc",
+      "title": "Stop Waiting for New Year. Just Start! | Adesina Intelligence",
+      "channel": "Adesina",
+      "minutes": 51.88,
       "embeddable": true,
-      "older": true,
-      "published": "2022-04-24",
-      "note": ""
-    },
-    {
-      "id": "vGbSTI05g8k",
-      "title": "7 books that made me rethink my whole life (& become who i am)",
-      "channel": "Ezinne Zara",
-      "minutes": 20.98,
-      "embeddable": false,
-      "older": true,
-      "published": "2024-11-08",
-      "note": ""
-    },
-    {
-      "id": "i0u1iYQt2as",
-      "title": "PRAYER FOR MARRIAGES - PST DOLAPO LAWAL",
-      "channel": "Pastor Dolapo Lawal",
-      "minutes": 8.4,
-      "embeddable": true,
-      "older": true,
-      "published": "2026-04-03",
+      "older": false,
+      "published": "2026-12-04",
       "note": ""
     }
   ]
