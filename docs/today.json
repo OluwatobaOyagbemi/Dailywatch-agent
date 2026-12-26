@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-24",
-  "weekday": "thursday",
-  "theme": "Finance, Money and Business",
+  "date": "2026-12-26",
+  "weekday": "saturday",
+  "theme": "Music, Guitar and Voice Training",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Spend 10 minutes on your money: check a balance, a budget line or one subscription.",
+  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,23 +44,23 @@
   ],
   "videos": [
     {
-      "id": "HtDe992sD78",
-      "title": "We Need to Talk",
-      "channel": "Mark Tilbury",
-      "minutes": 9.82,
+      "id": "gQ0-t8WAfY0",
+      "title": "10 Christmas Songs to Level Up Your Guitar Playing",
+      "channel": "Andy Guitar",
+      "minutes": 31.82,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-22",
+      "published": "2026-12-20",
       "note": ""
     },
     {
-      "id": "BoBxeFrsSyc",
-      "title": "Stop Waiting for New Year. Just Start! | Adesina Intelligence",
-      "channel": "Adesina",
-      "minutes": 51.88,
+      "id": "rCfGoDbKb7k",
+      "title": "How AC/DC Changed the Way Dan Hawkins Plays Guitar (The Darkness)",
+      "channel": "Andy Guitar",
+      "minutes": 7.12,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-04",
+      "published": "2026-12-09",
       "note": ""
     }
   ]
