@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-26",
-  "weekday": "saturday",
-  "theme": "Music, Guitar and Voice Training",
-  "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Practise for 15 minutes: a warm-up plus the exercise from today's lesson.",
+  "date": "2026-12-27",
+  "weekday": "sunday",
+  "theme": "Sermons",
+  "prompt": "What's one thing from this message you'll act on this week?",
+  "task": "Write down the key line or scripture from today's message and one way you'll live it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,23 +44,53 @@
   ],
   "videos": [
     {
-      "id": "gQ0-t8WAfY0",
-      "title": "10 Christmas Songs to Level Up Your Guitar Playing",
-      "channel": "Andy Guitar",
-      "minutes": 31.82,
+      "id": "vO586F80Ocs",
+      "title": "SERMON RE-BROADCAST - DISCIPLESHIP (BUILDING THE MEN THAT TRANSFORM NATIONS) WITH APOSTLE SELMAN",
+      "channel": "Koinonia Global",
+      "minutes": 207.08,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-20",
+      "published": "2026-12-27",
       "note": ""
     },
     {
-      "id": "rCfGoDbKb7k",
-      "title": "How AC/DC Changed the Way Dan Hawkins Plays Guitar (The Darkness)",
-      "channel": "Andy Guitar",
-      "minutes": 7.12,
+      "id": "DDORv2y-Dy4",
+      "title": "REBOOT CAMP 2026: TREMBLE | DAY 3 - MORNING SESSION | CELEBRATION CHURCH INT'L",
+      "channel": "Celebration Church TV",
+      "minutes": 349.43,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-09",
+      "published": "2026-12-05",
+      "note": ""
+    },
+    {
+      "id": "RpOHlZvK21o",
+      "title": "PROPHETIC PRAYER CONTACT || 18TH NOVEMBER 2026",
+      "channel": "Femi Lazarus",
+      "minutes": 61.48,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-11-18",
+      "note": ""
+    },
+    {
+      "id": "4NZb-BXbM9w",
+      "title": "Understanding The Power Of A Sent One",
+      "channel": "Pastor Poju Oyemade",
+      "minutes": 54.1,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-16",
+      "note": ""
+    },
+    {
+      "id": "7yyhP_s1LKE",
+      "title": "SERMON RE-BROADCAST - FISHERS OF MEN WITH APOSTLE JOSHUA SELMAN",
+      "channel": "Koinonia Global",
+      "minutes": 178.82,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-25",
       "note": ""
     }
   ]
