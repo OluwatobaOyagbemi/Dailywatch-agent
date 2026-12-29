@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-28",
-  "weekday": "monday",
-  "theme": "Public Speaking and Communication",
+  "date": "2026-12-29",
+  "weekday": "tuesday",
+  "theme": "Mentorship and Leadership",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Record a 60-second voice note explaining one idea from today's video.",
+  "task": "Write down one leadership habit from today and practise it once before bed.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "39-b_QsTfjU",
-      "title": "Can You Spot the Lies in Your News Feed? | Laura Smythe | TED",
-      "channel": "TED",
-      "minutes": 11.35,
+      "id": "w-1XqRN01HQ",
+      "title": "Accountability Without Playing the Villain (Maxwell Leadership Executive Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 22.02,
       "embeddable": true,
       "older": false,
-      "published": "2026-11-24",
+      "published": "2026-12-24",
       "note": ""
     },
     {
-      "id": "3k2foYsFyOI",
-      "title": "How to Speak So Clearly People Assume You’re Brilliant",
-      "channel": "Philipp Humm",
-      "minutes": 9.92,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-22",
-      "note": ""
-    },
-    {
-      "id": "ZNtPaWmX1EA",
-      "title": "HOW TO PITCH TO INVESTORS LIKE A PRO!",
-      "channel": "Joyce Daniels",
-      "minutes": 4.52,
+      "id": "T13mtA6sqUE",
+      "title": "OPEN MENTORSHIP WITH APOSTLE FEMI LAZARUS || 12TH JANUARY 2026",
+      "channel": "Femi Lazarus",
+      "minutes": 77.05,
       "embeddable": true,
       "older": true,
-      "published": "2019-12-27",
+      "published": "2026-01-12",
       "note": ""
     },
     {
-      "id": "dzqDFKtx-5s",
-      "title": "How to make delightful moments | Rob Ferre | TEDxSaltLakeCity",
-      "channel": "TEDx Talks",
-      "minutes": 9.98,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-25",
-      "note": ""
-    },
-    {
-      "id": "RShzytvFcZk",
-      "title": "Joyce Daniels at Longrich",
-      "channel": "Joyce Daniels",
-      "minutes": 6.85,
+      "id": "Rxp_EHOgbPY",
+      "title": "Keys To Building Character | Dr. Myles Munroe | MunroeGlobal.com",
+      "channel": "Munroe Global",
+      "minutes": 48.58,
       "embeddable": true,
       "older": true,
-      "published": "2016-05-04",
+      "published": "2024-11-03",
+      "note": ""
+    },
+    {
+      "id": "aoPyQdInGm4",
+      "title": "HOW REAL LEADERS ARE DEVELOPED",
+      "channel": "Sam Adeyemi",
+      "minutes": 71.42,
+      "embeddable": true,
+      "older": true,
+      "published": "2025-10-27",
+      "note": ""
+    },
+    {
+      "id": "RNdLyiV9cG8",
+      "title": "The Leadership Blend (Part 2) (Maxwell Leadership Podcast)",
+      "channel": "Maxwell Leadership",
+      "minutes": 46.37,
+      "embeddable": true,
+      "older": false,
+      "published": "2026-12-23",
       "note": ""
     }
   ]
