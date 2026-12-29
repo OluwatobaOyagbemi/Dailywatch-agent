@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27",
-  "weekday": "sunday",
-  "theme": "Sermons",
-  "prompt": "What's one thing from this message you'll act on this week?",
-  "task": "Write down the key line or scripture from today's message and one way you'll live it this week.",
+  "date": "2026-12-28",
+  "weekday": "monday",
+  "theme": "Public Speaking and Communication",
+  "prompt": "Before you close this: write down one idea you'll use this week.",
+  "task": "Record a 60-second voice note explaining one idea from today's video.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "vO586F80Ocs",
-      "title": "SERMON RE-BROADCAST - DISCIPLESHIP (BUILDING THE MEN THAT TRANSFORM NATIONS) WITH APOSTLE SELMAN",
-      "channel": "Koinonia Global",
-      "minutes": 207.08,
+      "id": "39-b_QsTfjU",
+      "title": "Can You Spot the Lies in Your News Feed? | Laura Smythe | TED",
+      "channel": "TED",
+      "minutes": 11.35,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-27",
+      "published": "2026-11-24",
       "note": ""
     },
     {
-      "id": "DDORv2y-Dy4",
-      "title": "REBOOT CAMP 2026: TREMBLE | DAY 3 - MORNING SESSION | CELEBRATION CHURCH INT'L",
-      "channel": "Celebration Church TV",
-      "minutes": 349.43,
+      "id": "3k2foYsFyOI",
+      "title": "How to Speak So Clearly People Assume You’re Brilliant",
+      "channel": "Philipp Humm",
+      "minutes": 9.92,
       "embeddable": true,
       "older": false,
-      "published": "2026-12-05",
+      "published": "2026-12-22",
       "note": ""
     },
     {
-      "id": "RpOHlZvK21o",
-      "title": "PROPHETIC PRAYER CONTACT || 18TH NOVEMBER 2026",
-      "channel": "Femi Lazarus",
-      "minutes": 61.48,
+      "id": "ZNtPaWmX1EA",
+      "title": "HOW TO PITCH TO INVESTORS LIKE A PRO!",
+      "channel": "Joyce Daniels",
+      "minutes": 4.52,
       "embeddable": true,
-      "older": false,
-      "published": "2026-11-18",
+      "older": true,
+      "published": "2019-12-27",
       "note": ""
     },
     {
-      "id": "4NZb-BXbM9w",
-      "title": "Understanding The Power Of A Sent One",
-      "channel": "Pastor Poju Oyemade",
-      "minutes": 54.1,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-16",
-      "note": ""
-    },
-    {
-      "id": "7yyhP_s1LKE",
-      "title": "SERMON RE-BROADCAST - FISHERS OF MEN WITH APOSTLE JOSHUA SELMAN",
-      "channel": "Koinonia Global",
-      "minutes": 178.82,
+      "id": "dzqDFKtx-5s",
+      "title": "How to make delightful moments | Rob Ferre | TEDxSaltLakeCity",
+      "channel": "TEDx Talks",
+      "minutes": 9.98,
       "embeddable": true,
       "older": false,
       "published": "2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "RShzytvFcZk",
+      "title": "Joyce Daniels at Longrich",
+      "channel": "Joyce Daniels",
+      "minutes": 6.85,
+      "embeddable": true,
+      "older": true,
+      "published": "2016-05-04",
       "note": ""
     }
   ]
