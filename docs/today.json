@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-29",
-  "weekday": "tuesday",
-  "theme": "Mentorship and Leadership",
+  "date": "2026-12-30",
+  "weekday": "wednesday",
+  "theme": "Relationship, Communication and Marriage",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Write down one leadership habit from today and practise it once before bed.",
+  "task": "Send one intentional message of appreciation to someone you care about.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,53 @@
   ],
   "videos": [
     {
-      "id": "w-1XqRN01HQ",
-      "title": "Accountability Without Playing the Villain (Maxwell Leadership Executive Podcast)",
-      "channel": "Maxwell Leadership",
-      "minutes": 22.02,
-      "embeddable": true,
-      "older": false,
-      "published": "2026-12-24",
-      "note": ""
-    },
-    {
-      "id": "T13mtA6sqUE",
-      "title": "OPEN MENTORSHIP WITH APOSTLE FEMI LAZARUS || 12TH JANUARY 2026",
-      "channel": "Femi Lazarus",
-      "minutes": 77.05,
+      "id": "6vIWQ3H4gIs",
+      "title": "TMI girl talk on dating icks, stalking your crush, boundaries, sleeping over & much more",
+      "channel": "Ezinne Zara",
+      "minutes": 30.32,
       "embeddable": true,
       "older": true,
-      "published": "2026-01-12",
+      "published": "2024-10-18",
       "note": ""
     },
     {
-      "id": "Rxp_EHOgbPY",
-      "title": "Keys To Building Character | Dr. Myles Munroe | MunroeGlobal.com",
+      "id": "VGpF8ZuLitI",
+      "title": "Forgiving myself of what I cannot forget - Pst Dolapo Lawal",
+      "channel": "Pastor Dolapo Lawal",
+      "minutes": 74.72,
+      "embeddable": true,
+      "older": true,
+      "published": "2026-07-20",
+      "note": ""
+    },
+    {
+      "id": "Hp2sFr5grNU",
+      "title": "Principles For Building Relationships | Dr. Myles Munroe",
       "channel": "Munroe Global",
-      "minutes": 48.58,
+      "minutes": 44.9,
       "embeddable": true,
       "older": true,
-      "published": "2024-11-03",
+      "published": "2022-03-27",
       "note": ""
     },
     {
-      "id": "aoPyQdInGm4",
-      "title": "HOW REAL LEADERS ARE DEVELOPED",
-      "channel": "Sam Adeyemi",
-      "minutes": 71.42,
+      "id": "_jkBWcEohl0",
+      "title": "vlog: why you should love your boring life",
+      "channel": "Ezinne Zara",
+      "minutes": 12.6,
       "embeddable": true,
       "older": true,
-      "published": "2025-10-27",
+      "published": "2024-05-03",
       "note": ""
     },
     {
-      "id": "RNdLyiV9cG8",
-      "title": "The Leadership Blend (Part 2) (Maxwell Leadership Podcast)",
-      "channel": "Maxwell Leadership",
-      "minutes": 46.37,
+      "id": "VkR0TZldado",
+      "title": "HOW TO BE THE RIGHT PARTNER FOR YOUR SPOUSE - PST. DOLAPO LAWAL",
+      "channel": "Pastor Dolapo Lawal",
+      "minutes": 91.08,
       "embeddable": true,
-      "older": false,
-      "published": "2026-12-23",
+      "older": true,
+      "published": "2026-02-23",
       "note": ""
     }
   ]
