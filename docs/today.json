@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-30",
-  "weekday": "wednesday",
-  "theme": "Relationship, Communication and Marriage",
+  "date": "2026-12-31",
+  "weekday": "thursday",
+  "theme": "Finance, Money and Business",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Send one intentional message of appreciation to someone you care about.",
+  "task": "Spend 10 minutes on your money: check a balance, a budget line or one subscription.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,53 +44,23 @@
   ],
   "videos": [
     {
-      "id": "6vIWQ3H4gIs",
-      "title": "TMI girl talk on dating icks, stalking your crush, boundaries, sleeping over & much more",
-      "channel": "Ezinne Zara",
-      "minutes": 30.32,
+      "id": "QThz1B8SHmc",
+      "title": "How To Manage Your Money Like The 1%",
+      "channel": "Mark Tilbury",
+      "minutes": 33.5,
       "embeddable": true,
       "older": true,
-      "published": "2024-10-18",
+      "published": "2025-05-12",
       "note": ""
     },
     {
-      "id": "VGpF8ZuLitI",
-      "title": "Forgiving myself of what I cannot forget - Pst Dolapo Lawal",
-      "channel": "Pastor Dolapo Lawal",
-      "minutes": 74.72,
+      "id": "zbAcZMjCWtE",
+      "title": "2026 Investors' Recap & 2027 Outlook | Adesina Intelligence",
+      "channel": "Adesina",
+      "minutes": 44.45,
       "embeddable": true,
-      "older": true,
-      "published": "2026-07-20",
-      "note": ""
-    },
-    {
-      "id": "Hp2sFr5grNU",
-      "title": "Principles For Building Relationships | Dr. Myles Munroe",
-      "channel": "Munroe Global",
-      "minutes": 44.9,
-      "embeddable": true,
-      "older": true,
-      "published": "2022-03-27",
-      "note": ""
-    },
-    {
-      "id": "_jkBWcEohl0",
-      "title": "vlog: why you should love your boring life",
-      "channel": "Ezinne Zara",
-      "minutes": 12.6,
-      "embeddable": true,
-      "older": true,
-      "published": "2024-05-03",
-      "note": ""
-    },
-    {
-      "id": "VkR0TZldado",
-      "title": "HOW TO BE THE RIGHT PARTNER FOR YOUR SPOUSE - PST. DOLAPO LAWAL",
-      "channel": "Pastor Dolapo Lawal",
-      "minutes": 91.08,
-      "embeddable": true,
-      "older": true,
-      "published": "2026-02-23",
+      "older": false,
+      "published": "2026-12-12",
       "note": ""
     }
   ]
