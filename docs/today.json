@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-31",
-  "weekday": "thursday",
-  "theme": "Finance, Money and Business",
+  "date": "2027-01-01",
+  "weekday": "friday",
+  "theme": "Men's Conference and Fatherhood",
   "prompt": "Before you close this: write down one idea you'll use this week.",
-  "task": "Spend 10 minutes on your money: check a balance, a budget line or one subscription.",
+  "task": "Write one sentence about the man and father you're becoming, and one action toward it this week.",
   "send_time": "12:00",
   "week": [
     {
@@ -44,23 +44,23 @@
   ],
   "videos": [
     {
-      "id": "QThz1B8SHmc",
-      "title": "How To Manage Your Money Like The 1%",
-      "channel": "Mark Tilbury",
-      "minutes": 33.5,
+      "id": "m8o7Y7epjbU",
+      "title": "The Doctrine of Man | Dr. Myles Munroe",
+      "channel": "Munroe Global",
+      "minutes": 33.35,
       "embeddable": true,
       "older": true,
-      "published": "2025-05-12",
+      "published": "2022-09-25",
       "note": ""
     },
     {
-      "id": "zbAcZMjCWtE",
-      "title": "2026 Investors' Recap & 2027 Outlook | Adesina Intelligence",
-      "channel": "Adesina",
-      "minutes": 44.45,
+      "id": "gTgcGlnK1kk",
+      "title": "How To Know The Purpose Of Your Life: Find Direction With Dr. Myles Munroe | MunroeGlobal.com",
+      "channel": "Munroe Global",
+      "minutes": 74.2,
       "embeddable": true,
-      "older": false,
-      "published": "2026-12-12",
+      "older": true,
+      "published": "2020-11-15",
       "note": ""
     }
   ]
